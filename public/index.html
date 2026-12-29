@@ -30,11 +30,11 @@
 
     <div class="topbar-actions">
       <button id="btn-judge-tour" class="btn btn-tour" title="1-click 30-second interactive judge tour: Consent Gate -> Tamper Detection -> Time-Travel Fork -> Replay -> Live URL Audit">30s Judge Demo</button>
-      <label class="planner-toggle" title="Switch between zero-config Offline Deterministic Planner and Pluggable OpenAI/ModelScope LLM Planner">
+      <label class="planner-toggle" title="Switch between zero-config Offline Deterministic Planner and ModelScope Qwen / OpenAI LLM Planner">
         <span>Planner</span>
         <select id="planner-mode-select">
           <option value="deterministic" selected>Offline Deterministic</option>
-          <option value="llm">Live LLM (OpenAI / ModelScope)</option>
+          <option value="llm">ModelScope Qwen / OpenAI LLM</option>
         </select>
       </label>
       <button id="btn-llm-config" class="btn btn-ghost">LLM Config</button>
@@ -298,7 +298,11 @@
         <h2>Pluggable LLM Planner Backend</h2>
         <button id="btn-llm-close" class="btn-icon">&times;</button>
       </div>
-      <p class="muted">Optional: configure any OpenAI-compatible or ModelScope API-Inference endpoint. Stored in server memory only; defaults automatically to zero-config Offline Deterministic mode if blank.</p>
+      <p class="muted">Optional: configure ModelScope API-Inference (<code>MODELSCOPE_API_KEY</code>) or any OpenAI-compatible endpoint. Stored in server memory only; defaults automatically to zero-config Offline Deterministic mode if blank.</p>
+      <div class="live-presets" style="margin-bottom:0.45rem;">
+        <button id="btn-preset-modelscope" class="preset-chip" type="button">Preset: ModelScope Qwen2.5-72B</button>
+        <button id="btn-preset-qwen3" class="preset-chip" type="button">Preset: ModelScope Qwen3-235B</button>
+      </div>
       <div class="modal-form">
         <label>
           <span>Base URL (e.g. https://api-inference.modelscope.cn/v1)</span>

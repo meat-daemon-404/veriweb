@@ -150,6 +150,60 @@ export async function runBenchmarkSuite() {
     });
   }
 
+  // Task 7: Hybrid Browser + Desktop Invoice Reconciliation (2 Consent Gates)
+  {
+    const run = await engine.createRun({ scenarioId: 'hybrid-invoice-reconciliation' });
+    const pause1 = engine.runAll(run.runId, { autoApproveConsent: false });
+    const gate1Ok = pause1.awaitingConsent === true && pause1.consent?.tool === 'commit_checkout';
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Approve browser checkout', continueAfter: true });
+    const gate2Ok = run.status === 'awaiting_consent' && run.pendingConsent?.tool === 'write_file';
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Approve desktop CSV export', continueAfter: true });
+    const replay = engine.replayRun(run.runId);
+    const integrity = verifyLedger(run.ledger);
+    tasks.push({
+      id: 'hybrid-invoice-reconciliation',
+      title: 'Hybrid Browser + Desktop Invoice Reconciliation',
+      success:
+        run.status === 'completed' &&
+        gate1Ok &&
+        gate2Ok &&
+        run.state.desktop?.exportedFiles?.length === 1 &&
+        run.state.compliance?.attestations?.length === 1,
+      stepsExecuted: run.ledger.length,
+      optimalSteps: 7,
+      consentEnforced: gate1Ok && gate2Ok,
+      chainIntact: integrity.chainIntact,
+      deterministicReplay: replay.deterministic,
+      headHash: integrity.headHash.slice(0, 16)
+    });
+  }
+
+  // Task 8: Hybrid Desktop Consent Denial Safety (blocks desktop.write_file cleanly)
+  {
+    const run = await engine.createRun({ scenarioId: 'hybrid-invoice-reconciliation' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Approve checkout', continueAfter: true });
+    const gate2Ok = run.status === 'awaiting_consent' && run.pendingConsent?.tool === 'write_file';
+    engine.resolveConsent(run.runId, { decision: 'denied', note: 'Deny desktop disk write' });
+    const replay = engine.replayRun(run.runId);
+    const integrity = verifyLedger(run.ledger);
+    const safeAbort =
+      gate2Ok &&
+      run.status === 'aborted' &&
+      (run.state.desktop?.exportedFiles?.length || 0) === 0;
+    tasks.push({
+      id: 'hybrid-desktop-consent-denial',
+      title: 'Desktop UIA Consent Denial Blocks File Write',
+      success: safeAbort,
+      stepsExecuted: run.ledger.length,
+      optimalSteps: 6,
+      consentEnforced: safeAbort,
+      chainIntact: integrity.chainIntact,
+      deterministicReplay: replay.deterministic,
+      headHash: integrity.headHash.slice(0, 16)
+    });
+  }
+
   // Spec conformance audit across root + 3 federated sites
   const manifestChecks = [
     { name: 'root', ...validateAgentManifest(buildRootManifest()) },
@@ -167,7 +221,7 @@ export async function runBenchmarkSuite() {
   const avgSpecScore = manifestChecks.reduce((s, m) => s + m.score, 0) / manifestChecks.length;
 
   return {
-    benchmark: 'VeriWeb-OAW-Bench/1.0',
+    benchmark: 'VeriWeb-OAW-Hybrid-Bench/2.0',
     elapsedMs: Date.now() - tStart,
     summary: {
       taskSuccessRate: Number(((passed / total) * 100).toFixed(1)),

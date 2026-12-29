@@ -3,8 +3,11 @@
 > **Live Open Agentic Web Site**: https://meat-daemon-404.github.io/veriweb/  
 > **Live OAW Manifest**: https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json  
 > **Live Open-Source Repository**: https://github.com/meat-daemon-404/veriweb  
-> **Dual-Submission Prototype**: Devpost **Open Agentic Web Challenge ($10K, Jan 2027)** & ModelScope **魔搭 AI 公开赛 2027 (Agent & Browser Execution Engine Track)**  
-> **Zero external npm dependencies · Zero-config 30-second offline judge mode · Pluggable OpenAI / ModelScope LLM backend**
+> **Demo Video (YouTube)**: https://youtu.be/1GfTr4l0DT0  
+> **Dual-Submission Prototype**: Devpost **Open Agentic Web Challenge ($10K, Jan 2027)** & ModelScope **魔搭 AI 公开赛 2027 (Track 5.2: Hybrid Desktop & Browser Execution Engine)**  
+> **Zero external npm dependencies · Zero-config 30-second offline judge mode · Pluggable ModelScope Qwen / OpenAI LLM backend**
+
+![VeriWeb v2.0 Hybrid Browser + Desktop Benchmark](public/bench-chart.svg)
 
 ---
 
@@ -21,8 +24,8 @@ Open `http://127.0.0.1:4173` in your browser.
 
 ### 2. Run Automated Tests & Evaluation Benchmark
 ```bash
-npm test    # 15 automated tests (spec, ledger, planner, engine, live SSRF adapter, HTTP API)
-npm run bench  # 6-task WebArena/OAW evaluation suite (SR, efficiency, consent, determinism)
+npm test    # 19 automated tests (spec, ledger, planner, engine, live SSRF adapter, hybrid desktop UIA, HTTP API)
+npm run bench  # 8-task Hybrid Browser + Desktop evaluation suite (SR, efficiency, consent, determinism)
 ```
 
 ### 3. 1-Click 30-Second Guided Judge Demo & Live URL OAW Audit
@@ -35,14 +38,11 @@ npm run bench  # 6-task WebArena/OAW evaluation suite (SR, efficiency, consent, 
 3. **Budget Breach Detection & Time-Travel Fork** (`ShopFlow` + `ComplianceVault`): Attempts to buy a $420 keyboard against a $200 cap -> Verifier blocks execution -> click **Fork @ 3**, raise equipment cap to `$500` (Executive Tier) or swap SKU to `KB-MECH-75`, and finish cleanly on a forked branch.
 4. **Read-Only Multi-Site Discovery & Trust Audit**: Audits all 3 federated Open Agentic Web manifests and seals a read-only attestation.
 
-### 5. Optional: Connect a Live LLM Backend (ModelScope / Qwen / OpenAI)
-Set environment variables or click **LLM Config** in the top bar:
+### 5. Optional: Connect ModelScope Qwen / OpenAI LLM Backend
+Set `MODELSCOPE_API_KEY` (automatically uses `https://api-inference.modelscope.cn/v1` and `Qwen/Qwen2.5-72B-Instruct`) or click **LLM Config** -> **Preset: ModelScope Qwen2.5-72B**:
 ```bash
-# Example: ModelScope API-Inference (OpenAI-compatible)
-LLM_BASE_URL=https://api-inference.modelscope.cn/v1
-LLM_MODEL=Qwen/Qwen2.5-72B-Instruct
-LLM_API_KEY=<your-token>
-npm start
+# ModelScope API-Inference (OpenAI-compatible)
+MODELSCOPE_API_KEY=ms-<your-token> npm start
 ```
 If the endpoint is unconfigured or returns invalid/unsupported tool calls, VeriWeb validates every step against live site manifests and falls back cleanly to the deterministic planner with an explicit audit warning.
 

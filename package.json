@@ -10,7 +10,9 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test test/*.test.js",
-    "bench": "node src/bench/benchmark.js"
+    "bench": "node src/bench/benchmark.js",
+    "chart": "node src/bench/render_chart.js",
+    "pages": "node scripts/build_pages.mjs"
   },
   "keywords": [
     "open-agentic-web",

@@ -312,6 +312,13 @@ function renderInspector(run) {
   const stateSummary = {
     budgetPolicy: run.state.budgetPolicy,
     ...(run.state.liveAudit ? { liveAudit: run.state.liveAudit } : {}),
+    ...(run.state.desktop ? {
+      desktopUia: {
+        activeWindow: run.state.desktop.activeWindow,
+        clipboard: run.state.desktop.clipboard,
+        exportedFiles: run.state.desktop.exportedFiles
+      }
+    } : {}),
     shopflowCart: run.state.shopflow.cart,
     shopflowOrders: run.state.shopflow.orders,
     travelhubHeld: run.state.travelhub.heldFlightId,
@@ -596,6 +603,18 @@ $('btn-llm-config').addEventListener('click', async () => {
 });
 
 $('btn-llm-close').addEventListener('click', () => $('llm-modal').classList.add('hidden'));
+
+$('btn-preset-modelscope')?.addEventListener('click', () => {
+  $('llm-base-url').value = 'https://api-inference.modelscope.cn/v1';
+  $('llm-model').value = 'Qwen/Qwen2.5-72B-Instruct';
+  $('llm-status-text').textContent = 'ModelScope Qwen2.5-72B preset loaded';
+});
+
+$('btn-preset-qwen3')?.addEventListener('click', () => {
+  $('llm-base-url').value = 'https://api-inference.modelscope.cn/v1';
+  $('llm-model').value = 'Qwen/Qwen3-235B-A22B';
+  $('llm-status-text').textContent = 'ModelScope Qwen3-235B preset loaded';
+});
 
 $('btn-llm-save').addEventListener('click', async () => {
   const payload = {

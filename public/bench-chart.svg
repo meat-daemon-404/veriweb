@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="474" viewBox="0 0 920 474">
+  <rect width="920" height="474" rx="12" fill="#010102" stroke="#23252a"/>
+  <text x="28" y="34" fill="#f7f8f8" font-size="16" font-weight="600" font-family="Inter,system-ui,sans-serif">VeriWeb v2.0 Hybrid Browser + Desktop Benchmark</text>
+  <text x="892" y="34" text-anchor="end" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">VeriWeb-OAW-Hybrid-Bench/2.0 · OAW 100/100</text>
+  <g transform="translate(28,54)">
+        <rect width="162" height="52" rx="8" fill="#0f1011" stroke="#23252a"/>
+        <text x="12" y="20" fill="#8a8f98" font-size="10.5" font-family="Inter,system-ui,sans-serif">Tasks Passed</text>
+        <text x="12" y="41" fill="#f7f8f8" font-size="17" font-weight="600" font-family="JetBrains Mono,monospace">8/8</text>
+      </g>
+<g transform="translate(202,54)">
+        <rect width="162" height="52" rx="8" fill="#0f1011" stroke="#23252a"/>
+        <text x="12" y="20" fill="#8a8f98" font-size="10.5" font-family="Inter,system-ui,sans-serif">Success Rate</text>
+        <text x="12" y="41" fill="#f7f8f8" font-size="17" font-weight="600" font-family="JetBrains Mono,monospace">100%</text>
+      </g>
+<g transform="translate(376,54)">
+        <rect width="162" height="52" rx="8" fill="#0f1011" stroke="#23252a"/>
+        <text x="12" y="20" fill="#8a8f98" font-size="10.5" font-family="Inter,system-ui,sans-serif">Path Efficiency</text>
+        <text x="12" y="41" fill="#f7f8f8" font-size="17" font-weight="600" font-family="JetBrains Mono,monospace">100%</text>
+      </g>
+<g transform="translate(550,54)">
+        <rect width="162" height="52" rx="8" fill="#0f1011" stroke="#23252a"/>
+        <text x="12" y="20" fill="#8a8f98" font-size="10.5" font-family="Inter,system-ui,sans-serif">Consent Gate</text>
+        <text x="12" y="41" fill="#f7f8f8" font-size="17" font-weight="600" font-family="JetBrains Mono,monospace">100%</text>
+      </g>
+<g transform="translate(724,54)">
+        <rect width="162" height="52" rx="8" fill="#0f1011" stroke="#23252a"/>
+        <text x="12" y="20" fill="#8a8f98" font-size="10.5" font-family="Inter,system-ui,sans-serif">Replay Determinism</text>
+        <text x="12" y="41" fill="#f7f8f8" font-size="17" font-weight="600" font-family="JetBrains Mono,monospace">100%</text>
+      </g>
+  <g transform="translate(28,128)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Cross-Site Procurement &amp; Policy Attestation</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">6/6 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:1e839ecdb6</text>
+      </g>
+<g transform="translate(28,166)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Conference Travel Planner (Jan 2027)</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">6/6 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:4cd96f3793</text>
+      </g>
+<g transform="translate(28,204)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Budget Breach Capture + Time-Travel Fork Recovery</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">5/5 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:e661ba8891</text>
+      </g>
+<g transform="translate(28,242)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Read-Only Multi-Site Discovery &amp; Trust Audit</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">5/5 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:db69357d8c</text>
+      </g>
+<g transform="translate(28,280)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Custom NL Goal: Quiet Mouse &lt; $90 Checkout</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">6/6 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:279deebdc1</text>
+      </g>
+<g transform="translate(28,318)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Human Consent Denial Blocks Financial Commit</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">5/5 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:9cd89b9b9d</text>
+      </g>
+<g transform="translate(28,356)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Hybrid Browser + Desktop Invoice Reconciliation</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">7/7 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:83beacfd0d</text>
+      </g>
+<g transform="translate(28,394)">
+        <rect width="864" height="32" rx="6" fill="#0f1011" stroke="#23252a"/>
+        <circle cx="16" cy="16" r="4" fill="#27a644"/>
+        <text x="28" y="20" fill="#f7f8f8" font-size="12" font-weight="500" font-family="Inter,system-ui,sans-serif">Desktop UIA Consent Denial Blocks File Write</text>
+        <text x="415" y="20" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">6/6 steps</text>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#18191a" stroke="#23252a"/>
+        <rect x="510" y="10" width="220" height="12" rx="6" fill="#5e6ad2"/>
+        <text x="748" y="20" fill="#4cc366" font-size="11" font-family="JetBrains Mono,monospace">SHA:f58707637f</text>
+      </g>
+  <text x="28" y="460" fill="#62666d" font-size="10.5" font-family="JetBrains Mono,monospace">Generated by node src/bench/render_chart.js · Zero-config deterministic replay verified across all 8 tasks</text>
+</svg>

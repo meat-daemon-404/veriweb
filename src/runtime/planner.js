@@ -1,17 +1,30 @@
 import { getSiteManifest } from '../spec/sites.js';
+import { DESKTOP_GATED_TOOLS, DESKTOP_TOOLS } from './desktop_adapter.js';
 
 /**
- * Structured WebMCP / DOM-Action Planner.
+ * Structured WebMCP + Desktop UIA Hybrid Planner.
  *
  * Supports two seamless execution backends:
  * 1. "deterministic" (default, zero-config, 100% offline):
- *    - 4 curated flagship multi-site scenarios
+ *    - 5 curated flagship multi-site & hybrid browser+desktop scenarios
  *    - Natural-language intent & constraint parser for arbitrary user goals
- * 2. "llm" (pluggable OpenAI / ModelScope API-Inference / DashScope / Qwen):
- *    - Sends live WebMCP manifest tool schemas + goal to an OpenAI-compatible chat endpoint
- *    - Validates returned JSON action graph against real site manifests
+ * 2. "llm" (pluggable ModelScope API-Inference / DashScope / Qwen / OpenAI):
+ *    - First-class ModelScope preset (https://api-inference.modelscope.cn/v1, Qwen/Qwen2.5-72B-Instruct)
+ *    - Sends live WebMCP + Desktop UIA tool schemas & goal to an OpenAI-compatible chat endpoint
+ *    - Validates returned JSON action graph against real site/desktop manifests
  *    - Falls back cleanly with an explicit audit note if the LLM is unavailable or returns invalid schema
  */
+
+export const MODELSCOPE_PRESET = {
+  provider: 'modelscope',
+  baseUrl: 'https://api-inference.modelscope.cn/v1',
+  model: 'Qwen/Qwen2.5-72B-Instruct',
+  availableModels: [
+    'Qwen/Qwen2.5-72B-Instruct',
+    'Qwen/Qwen2.5-Coder-32B-Instruct',
+    'Qwen/Qwen3-235B-A22B'
+  ]
+};
 
 export const SCENARIOS = [
   {
@@ -20,6 +33,14 @@ export const SCENARIOS = [
     subtitle: 'ShopFlow + ComplianceVault · 6 steps · 1 Consent Gate',
     goal: 'Verify site manifests, find the highest-rated mechanical keyboard under $180 on ShopFlow, check enterprise budget policy on ComplianceVault, get human consent to checkout, and record receipt attestation.',
     optimalSteps: 6,
+    defaultPolicyOverrides: { equipmentLimit: 200, travelLimit: 650, approvedTier: 'standard' }
+  },
+  {
+    id: 'hybrid-invoice-reconciliation',
+    title: 'Hybrid Browser + Desktop Invoice Reconciliation',
+    subtitle: 'ShopFlow + Desktop UIA (Spreadsheet/Explorer) + ComplianceVault · 7 steps · 2 Consent Gates',
+    goal: 'Order a compliant keyboard on ShopFlow (Browser DOM), inspect & reconcile the invoice sheet and export CSV via Desktop UIA (File Explorer & Clipboard), then seal receipt attestation on ComplianceVault.',
+    optimalSteps: 7,
     defaultPolicyOverrides: { equipmentLimit: 200, travelLimit: 650, approvedTier: 'standard' }
   },
   {
@@ -48,25 +69,35 @@ export const SCENARIOS = [
   }
 ];
 
-const GATED_TOOLS = new Set(['commit_checkout', 'confirm_itinerary']);
+const GATED_TOOLS = new Set(['commit_checkout', 'confirm_itinerary', ...DESKTOP_GATED_TOOLS]);
 
 const VALID_SITE_TOOLS = {
   shopflow: new Set(['search_catalog', 'inspect_product', 'add_to_cart', 'commit_checkout']),
   travelhub: new Set(['search_flights', 'filter_flights', 'hold_itinerary', 'confirm_itinerary']),
-  compliance: new Set(['check_budget_policy', 'verify_manifest_trust', 'record_attestation'])
+  compliance: new Set(['check_budget_policy', 'verify_manifest_trust', 'record_attestation']),
+  desktop: DESKTOP_TOOLS
 };
 
 function makeStep(index, { siteId, tool, description, params = {}, assertions = [] }) {
   const requiresConsent = GATED_TOOLS.has(tool);
+  const surface = siteId === 'desktop' ? 'desktop_uia' : 'browser_dom';
+  const riskLevel = requiresConsent
+    ? siteId === 'desktop'
+      ? 'high'
+      : 'financial'
+    : tool === 'add_to_cart' || tool === 'hold_itinerary'
+    ? 'medium'
+    : 'low';
   return {
     actionId: `act_${String(index + 1).padStart(2, '0')}_${tool}`,
     siteId,
-    agentId: `${siteId}.front`,
+    surface,
+    agentId: siteId === 'desktop' ? 'veriweb.desktop-uia' : `${siteId}.front`,
     tool,
     description,
     params,
     assertions,
-    riskLevel: requiresConsent ? 'financial' : tool === 'add_to_cart' || tool === 'hold_itinerary' ? 'medium' : 'low',
+    riskLevel,
     requiresConsent
   };
 }
@@ -119,6 +150,62 @@ export function buildDeterministicPlan({ scenarioId, goal = '', overrides = {} }
         tool: 'record_attestation',
         description: 'Seal cryptographic purchase receipt attestation in ComplianceVault.',
         params: { subject: 'procurement_order_attestation' },
+        assertions: [{ type: 'attestation_recorded' }]
+      })
+    ];
+    return { plannerUsed: 'deterministic', warnings: [], steps };
+  }
+
+  if (scenarioId === 'hybrid-invoice-reconciliation') {
+    const maxPrice = overrides.maxPrice ?? 180;
+    const steps = [
+      makeStep(0, {
+        siteId: 'compliance',
+        tool: 'verify_manifest_trust',
+        description: 'Verify ShopFlow & ComplianceVault OAW manifests before hybrid execution.',
+        params: { sites: ['shopflow', 'compliance'] },
+        assertions: [{ type: 'manifests_trusted' }]
+      }),
+      makeStep(1, {
+        siteId: 'shopflow',
+        tool: 'search_catalog',
+        description: `Browser DOM: Search ShopFlow for mechanical keyboards under $${maxPrice}.`,
+        params: { query: 'keyboard', maxPrice },
+        assertions: [{ type: 'min_matches', value: 1 }, { type: 'price_lte', value: maxPrice }]
+      }),
+      makeStep(2, {
+        siteId: 'shopflow',
+        tool: 'add_to_cart',
+        description: 'Browser DOM: Add top-rated keyboard to ShopFlow cart.',
+        params: { quantity: 1 },
+        assertions: [{ type: 'cart_non_empty' }]
+      }),
+      makeStep(3, {
+        siteId: 'shopflow',
+        tool: 'commit_checkout',
+        description: 'Browser DOM: Commit ShopFlow purchase order (Human Consent Gate #1).',
+        params: {},
+        assertions: [{ type: 'order_confirmed' }]
+      }),
+      makeStep(4, {
+        siteId: 'desktop',
+        tool: 'parse_invoice_sheet',
+        description: 'Desktop UIA: Parse Q1_Procurement_Ledger.csv in Spreadsheet Viewer and reconcile ShopFlow order.',
+        params: { sku: 'KB-MECH-75' },
+        assertions: [{ type: 'desktop_reconciled' }]
+      }),
+      makeStep(5, {
+        siteId: 'desktop',
+        tool: 'write_file',
+        description: 'Desktop UIA: Export reconciled CSV to D:\\Exports\\Reconciliation via File Explorer (Human Consent Gate #2).',
+        params: { filename: 'q1_reconciled_order.csv' },
+        assertions: [{ type: 'desktop_file_written' }]
+      }),
+      makeStep(6, {
+        siteId: 'compliance',
+        tool: 'record_attestation',
+        description: 'Browser DOM: Seal cross-app Browser + Desktop reconciliation attestation on ComplianceVault.',
+        params: { subject: 'hybrid_browser_desktop_reconciliation' },
         assertions: [{ type: 'attestation_recorded' }]
       })
     ];
@@ -422,28 +509,39 @@ export async function generatePlan({
     return buildDeterministicPlan({ scenarioId, goal, overrides });
   }
 
-  const baseUrl = (llmConfig.baseUrl || process.env.LLM_BASE_URL || '').replace(/\/+$/, '');
-  const apiKey = llmConfig.apiKey || process.env.LLM_API_KEY || '';
-  const model = llmConfig.model || process.env.LLM_MODEL || 'Qwen/Qwen2.5-72B-Instruct';
+  const baseUrl = (
+    llmConfig.baseUrl ||
+    process.env.LLM_BASE_URL ||
+    (process.env.MODELSCOPE_API_KEY ? MODELSCOPE_PRESET.baseUrl : '')
+  ).replace(/\/+$/, '');
+  const apiKey = llmConfig.apiKey || process.env.LLM_API_KEY || process.env.MODELSCOPE_API_KEY || '';
+  const model = llmConfig.model || process.env.LLM_MODEL || MODELSCOPE_PRESET.model;
 
   if (!baseUrl || !apiKey) {
     const fallback = buildDeterministicPlan({ scenarioId, goal, overrides });
-    fallback.warnings.push('LLM mode selected without LLM_BASE_URL / LLM_API_KEY; fell back cleanly to deterministic planner.');
+    fallback.warnings.push('LLM mode selected without LLM_API_KEY / MODELSCOPE_API_KEY; fell back cleanly to deterministic planner.');
     return fallback;
   }
 
   const manifests = ['shopflow', 'travelhub', 'compliance'].map((id) => getSiteManifest(id));
   const systemPrompt = [
-    'You are the VeriWeb Open Agentic Web Planner.',
-    'Given the available WebMCP site manifests and a user goal, output ONLY valid JSON: {"steps":[{siteId, tool, description, params, assertions}]}.',
+    'You are the VeriWeb Hybrid Browser + Desktop Open Agentic Web Planner.',
+    'Given the available WebMCP site manifests and Desktop UIA tools, output ONLY valid JSON: {"steps":[{siteId, tool, description, params, assertions}]}.',
     'Allowed siteId/tool pairs:',
-    JSON.stringify(
-      manifests.map((m) => ({
+    JSON.stringify([
+      ...manifests.map((m) => ({
         siteId: m.id.replace('veriweb.site.', ''),
+        surface: 'browser_dom',
         tools: m.front_agent.capabilities,
         gated: m.front_agent.consent_policy.gated_actions
-      }))
-    )
+      })),
+      {
+        siteId: 'desktop',
+        surface: 'desktop_uia',
+        tools: Array.from(DESKTOP_TOOLS),
+        gated: Array.from(DESKTOP_GATED_TOOLS)
+      }
+    ])
   ].join('\n');
 
   try {

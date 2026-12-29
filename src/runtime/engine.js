@@ -4,6 +4,12 @@ import { verifyStepExecution } from './verifier.js';
 import { generatePlan, SCENARIOS } from './planner.js';
 import { createInitialSandboxState, executeSiteAction } from '../spec/sites.js';
 import { probeLiveUrl } from './live_adapter.js';
+import {
+  createInitialDesktopState,
+  executeHybridAction,
+  HYBRID_ADAPTER_CONTRACT
+} from './desktop_adapter.js';
+import { MODELSCOPE_PRESET } from './planner.js';
 
 /**
  * Execute a read-only verifiable inspection step against an immutable captured
@@ -151,7 +157,10 @@ function executeAction(preState, step, origin) {
   if (step.siteId === 'live') {
     return executeLiveSnapshotAction(preState, step);
   }
-  return executeSiteAction(preState, step, origin);
+  return executeHybridAction(preState, step, {
+    executeBrowserAction: executeSiteAction,
+    origin
+  });
 }
 
 /**
@@ -169,17 +178,25 @@ export class VeriWebEngine {
     this.origin = options.origin || 'http://localhost:4173';
     this.runs = new Map();
     this.llmConfig = {
-      baseUrl: options.llmBaseUrl || process.env.LLM_BASE_URL || '',
-      apiKey: options.llmApiKey || process.env.LLM_API_KEY || '',
-      model: options.llmModel || process.env.LLM_MODEL || 'Qwen/Qwen2.5-72B-Instruct'
+      baseUrl:
+        options.llmBaseUrl ||
+        process.env.LLM_BASE_URL ||
+        (process.env.MODELSCOPE_API_KEY ? MODELSCOPE_PRESET.baseUrl : ''),
+      apiKey: options.llmApiKey || process.env.LLM_API_KEY || process.env.MODELSCOPE_API_KEY || '',
+      model: options.llmModel || process.env.LLM_MODEL || MODELSCOPE_PRESET.model
     };
+  }
+
+  getHybridContract() {
+    return HYBRID_ADAPTER_CONTRACT;
   }
 
   getPlannerConfigPublic() {
     return {
       llmConfigured: Boolean(this.llmConfig.baseUrl && this.llmConfig.apiKey),
       baseUrl: this.llmConfig.baseUrl || '',
-      model: this.llmConfig.model || 'Qwen/Qwen2.5-72B-Instruct'
+      model: this.llmConfig.model || MODELSCOPE_PRESET.model,
+      preset: MODELSCOPE_PRESET
     };
   }
 
@@ -254,6 +271,7 @@ export class VeriWebEngine {
     });
 
     const initialState = createInitialSandboxState(mergedPolicy);
+    initialState.desktop = createInitialDesktopState();
     const now = new Date().toISOString();
     const runId = makeId('run');
 
@@ -425,8 +443,11 @@ export class VeriWebEngine {
           description: step.description,
           params: step.params,
           statePreview: {
+            surface: step.surface || (step.siteId === 'desktop' ? 'desktop_uia' : 'browser_dom'),
             shopflowCart: run.state.shopflow.cart,
-            heldFlightId: run.state.travelhub.heldFlightId
+            heldFlightId: run.state.travelhub.heldFlightId,
+            desktopActiveWindow: run.state.desktop?.activeWindow || null,
+            desktopClipboard: run.state.desktop?.clipboard?.text || null
           }
         };
         run.updatedAt = new Date().toISOString();

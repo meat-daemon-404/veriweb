@@ -126,9 +126,14 @@ export function createVeriWebServer(options = {}) {
           ok: true,
           service: 'veriweb-agentic-runtime',
           specVersion: 'oaw-mvp/0.2',
+          hybridContract: engine.getHybridContract(),
           runs: engine.runs.size,
           planner: engine.getPlannerConfigPublic()
         });
+      }
+
+      if (pathname === '/api/hybrid/contract' && req.method === 'GET') {
+        return sendJson(res, 200, engine.getHybridContract());
       }
 
       if (pathname === '/api/scenarios' && req.method === 'GET') {

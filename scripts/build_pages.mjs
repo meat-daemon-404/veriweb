@@ -154,7 +154,12 @@ function advanceStaticRun(run, autoApprove = false) {
         riskLevel: planStep.riskLevel,
         description: planStep.description,
         params: planStep.params,
-        statePreview: { shopflowCart: run.state.shopflow.cart, heldFlightId: run.state.travelhub.heldFlightId }
+        statePreview: {
+          surface: planStep.surface || (planStep.siteId === 'desktop' ? 'desktop_uia' : 'browser_dom'),
+          shopflowCart: run.state.shopflow.cart,
+          heldFlightId: run.state.travelhub.heldFlightId,
+          desktopActiveWindow: run.state.desktop?.activeWindow || null
+        }
       };
       return { run, stepped: false, awaitingConsent: true, consent: run.pendingConsent };
     }
@@ -405,6 +410,12 @@ async function main() {
   await writeText('index.html', rewriteWorkbenchHtmlForSubpath(rawIndex));
   await writeText('styles.css', rawCss);
   await writeText('app.js', rawApp);
+  try {
+    const rawChart = await fs.readFile(path.join(ROOT, 'public/bench-chart.svg'), 'utf8');
+    await writeText('bench-chart.svg', rawChart);
+  } catch {
+    // Optional if not yet generated
+  }
   await writeText('.nojekyll', '');
 
   // 2. Write OAW root manifest & network artifacts (both .well-known and root convenience copy)

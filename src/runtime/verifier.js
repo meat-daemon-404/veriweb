@@ -136,6 +136,30 @@ function evaluateAssertion(assertion, execResult, preState) {
         detail: ok ? `Extracted "${field}" present.` : `Expected truthy field "${field}".`
       };
     }
+    case 'desktop_reconciled': {
+      const ok = extracted.reconciled === true && Boolean(extracted.sku);
+      return {
+        rule: 'desktop_reconciled',
+        passed: ok,
+        detail: ok ? `Reconciled Desktop UIA sheet row for ${extracted.sku} ($${extracted.totalAmount}).` : 'Desktop spreadsheet reconciliation failed.'
+      };
+    }
+    case 'desktop_file_written': {
+      const ok = extracted.status === 'written' && Boolean(extracted.path);
+      return {
+        rule: 'desktop_file_written',
+        passed: ok,
+        detail: ok ? `Exported ${extracted.path} (${extracted.bytes} bytes).` : 'Desktop file write failed.'
+      };
+    }
+    case 'desktop_form_submitted': {
+      const ok = extracted.status === 'submitted' && Boolean(extracted.submissionId);
+      return {
+        rule: 'desktop_form_submitted',
+        passed: ok,
+        detail: ok ? `Submitted Desktop UIA form ${extracted.submissionId}.` : 'Desktop form submission failed.'
+      };
+    }
     default:
       return {
         rule: `custom:${type}`,
