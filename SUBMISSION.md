@@ -1,5 +1,7 @@
 # VeriWeb — Dual-Submission Hackathon Pack
 
+- **Live Public Open Agentic Web Site (Devpost URL)**: https://meat-daemon-404.github.io/veriweb/
+- **Live Public OAW Manifest**: https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json
 - **Live GitHub Repository**: https://github.com/meat-daemon-404/veriweb
 - **Demo Video Asset**: `demo/veriweb-demo.mp4` (1280x720 H.264 MP4, ready for direct Devpost YouTube / ModelScope upload)
 - **Target 1 (Devpost)**: **Open Agentic Web Challenge** ($10,000, Deadline: Jan 11, 2027) — Cognizant AI Lab, Mozilla, MIT Media Lab NANDA, AWS

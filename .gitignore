@@ -7,3 +7,4 @@ Thumbs.db
 .env.local
 demo/*.webm
 tmp/
+docs_pages/

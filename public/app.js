@@ -695,11 +695,11 @@ const TOUR_ACTS = [
         method: 'POST',
         body: JSON.stringify({ bundle: tampered })
       });
+      await loadRuns(tourState.procurementRunId);
       showBanner(
         'fail',
         `<strong>Tamper Detection Proven:</strong> Mutated 1 field on Step #0 copy (${escapeHtml(imported.run.runId)}). Verifier caught: <code>${escapeHtml(imported.verification.issues[0] || 'SHA-256 mismatch')}</code>`
       );
-      await loadRuns(tourState.procurementRunId);
     }
   },
   {

@@ -1,5 +1,7 @@
 # VeriWeb — Open Agentic Web Verifiable Browser & Multi-Site Workflow Runtime
 
+> **Live Open Agentic Web Site**: https://meat-daemon-404.github.io/veriweb/  
+> **Live OAW Manifest**: https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json  
 > **Live Open-Source Repository**: https://github.com/meat-daemon-404/veriweb  
 > **Dual-Submission Prototype**: Devpost **Open Agentic Web Challenge ($10K, Jan 2027)** & ModelScope **魔搭 AI 公开赛 2027 (Agent & Browser Execution Engine Track)**  
 > **Zero external npm dependencies · Zero-config 30-second offline judge mode · Pluggable OpenAI / ModelScope LLM backend**
