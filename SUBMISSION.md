@@ -3,7 +3,7 @@
 - **Live Public Open Agentic Web Site (Devpost URL)**: https://meat-daemon-404.github.io/veriweb/
 - **Live Public OAW Manifest**: https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json
 - **Live GitHub Repository**: https://github.com/meat-daemon-404/veriweb
-- **Demo Video Asset**: `demo/veriweb-demo.mp4` (1280x720 H.264 MP4, ready for direct Devpost YouTube / ModelScope upload)
+- **Demo Video Asset**: `https://youtu.be/1GfTr4l0DT0` (Unlisted YouTube demo, 52.68s 1280x720 H.264; local copy `demo/veriweb-demo.mp4`)
 - **Target 1 (Devpost)**: **Open Agentic Web Challenge** ($10,000, Deadline: Jan 11, 2027) — Cognizant AI Lab, Mozilla, MIT Media Lab NANDA, AWS
 - **Target 2 (ModelScope)**: **魔搭 AI 公开赛 2027** (Deadline: Jan 10, 2027) — Agent & Self-Improvement / Browser Execution Engine Track
 
