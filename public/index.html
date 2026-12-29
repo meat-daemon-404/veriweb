@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeriWeb — Open Agentic Web Verifiable Runtime</title>
+  <link rel="agent-manifest" href="/.well-known/agent-manifest.json" type="application/json" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">VW</div>
+      <div>
+        <div class="brand-title">VeriWeb <span class="spec-pill">OAW-MVP/0.2</span></div>
+        <div class="brand-sub">Verifiable Browser &amp; Multi-Site Agentic Workflow Runtime</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="workbench">Workbench</button>
+      <button class="nav-tab" data-view="spec">OAW Spec &amp; Sites</button>
+      <button class="nav-tab" data-view="benchmark">Benchmarks</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="btn-judge-tour" class="btn btn-tour" title="1-click 30-second interactive judge tour: Consent Gate -> Tamper Detection -> Time-Travel Fork -> Replay -> Live URL Audit">30s Judge Demo</button>
+      <label class="planner-toggle" title="Switch between zero-config Offline Deterministic Planner and Pluggable OpenAI/ModelScope LLM Planner">
+        <span>Planner</span>
+        <select id="planner-mode-select">
+          <option value="deterministic" selected>Offline Deterministic</option>
+          <option value="llm">Live LLM (OpenAI / ModelScope)</option>
+        </select>
+      </label>
+      <button id="btn-llm-config" class="btn btn-ghost">LLM Config</button>
+      <label class="btn btn-ghost file-upload-btn">
+        Import
+        <input id="input-import-trace" type="file" accept=".json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- VIEW 1: WORKFLOW WORKBENCH -->
+    <section id="view-workbench" class="view active">
+      <!-- 1-CLICK 30S GUIDED JUDGE TOUR HUD -->
+      <div id="judge-tour-hud" class="tour-hud hidden" role="status" aria-live="polite">
+        <div class="tour-hud-left">
+          <span id="tour-step-pill" class="badge badge-info">ACT 1 / 5</span>
+          <div>
+            <div id="tour-title" class="tour-title">30-Second Guided Judge Demo</div>
+            <div id="tour-desc" class="tour-desc"></div>
+          </div>
+        </div>
+        <div class="tour-hud-actions">
+          <button id="btn-tour-next" class="btn btn-primary btn-sm">Next Act &rarr;</button>
+          <button id="btn-tour-auto" class="btn btn-accent btn-sm">Auto-Play</button>
+          <button id="btn-tour-close" class="btn btn-ghost btn-sm">Exit Tour</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- LEFT COLUMN: LAUNCHER & RUN LINEAGE -->
+        <aside class="panel left-rail">
+          <div class="panel-header">
+            <h2>Launch Workflow</h2>
+            <span class="badge badge-info">Zero-Config</span>
+          </div>
+
+          <div id="scenario-list" class="scenario-list"></div>
+
+          <div class="custom-goal-box">
+            <label for="custom-goal-input">Custom Multi-Site Goal</label>
+            <textarea id="custom-goal-input" rows="2" placeholder="e.g. Find a quiet ergonomic mouse under $90 on ShopFlow, verify compliance, and checkout."></textarea>
+            <div class="custom-goal-row">
+              <label class="inline-field">
+                <span>Equip Cap ($)</span>
+                <input id="custom-equip-cap" type="number" value="200" min="50" max="2000" />
+              </label>
+              <button id="btn-launch-custom" class="btn btn-primary">Plan &amp; Create</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="live-url-box">
+            <div class="panel-header" style="margin-bottom:0.45rem;">
+              <h2>Live URL OAW Audit</h2>
+              <span class="badge badge-accent">SSRF Guarded</span>
+            </div>
+            <div class="live-url-row">
+              <input id="live-url-input" type="text" placeholder="https://example.com or /sites/shopflow" />
+              <button id="btn-live-audit" class="btn btn-ghost btn-sm">Audit</button>
+            </div>
+            <div class="live-presets">
+              <button class="preset-chip" data-live-preset="/sites/shopflow">ShopFlow Live</button>
+              <button class="preset-chip" data-live-preset="/sites/travelhub">TravelHub Live</button>
+              <button class="preset-chip" data-live-preset="https://example.com">example.com</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="panel-header">
+            <h2>Runs &amp; Fork Lineage</h2>
+            <span id="runs-count" class="muted">0</span>
+          </div>
+          <div id="runs-list" class="runs-list"></div>
+        </aside>
+
+        <!-- CENTER COLUMN: TIMELINE & EXECUTION CONTROLS -->
+        <section class="panel center-stage">
+          <div class="run-header">
+            <div>
+              <div class="run-title-row">
+                <h1 id="active-run-id">Select or launch a run</h1>
+                <span id="active-run-status" class="status-pill">ready</span>
+                <span id="active-run-planner" class="badge badge-neutral">deterministic</span>
+                <span id="active-run-lineage" class="badge badge-fork hidden"></span>
+              </div>
+              <p id="active-run-goal" class="run-goal"></p>
+            </div>
+          </div>
+
+          <div class="control-bar">
+            <button id="btn-step" class="btn btn-primary">Step Next</button>
+            <button id="btn-run-all" class="btn btn-accent">Run All</button>
+            <button id="btn-pause" class="btn btn-ghost">Pause</button>
+            <span class="bar-sep"></span>
+            <button id="btn-verify" class="btn btn-ghost">Verify Chain</button>
+            <button id="btn-replay" class="btn btn-ghost">Replay</button>
+            <button id="btn-tamper" class="btn btn-warn-ghost" title="Simulate a 1-byte tamper in memory to prove SHA-256 chain detection">Tamper Test</button>
+            <button id="btn-export" class="btn btn-ghost">Export JSON</button>
+          </div>
+
+          <!-- Verification / Replay Result Banner -->
+          <div id="audit-banner" class="audit-banner hidden"></div>
+
+          <!-- Cross-Site Human Consent Gate Card -->
+          <div id="consent-gate-card" class="consent-card hidden">
+            <div class="consent-head">
+              <span class="consent-tag">CROSS-SITE CONSENT GATE</span>
+              <span id="consent-risk" class="badge badge-warn">FINANCIAL</span>
+            </div>
+            <h3 id="consent-title">Human approval required before committing action</h3>
+            <p id="consent-desc" class="muted"></p>
+            <pre id="consent-preview" class="code-mini"></pre>
+            <div class="consent-actions">
+              <input id="consent-note" type="text" placeholder="Optional audit note (recorded in SHA-256 ledger)..." />
+              <button id="btn-consent-approve-run" class="btn btn-accent">Approve &amp; Finish</button>
+              <button id="btn-consent-approve-step" class="btn btn-primary">Approve Step</button>
+              <button id="btn-consent-deny" class="btn btn-danger">Deny &amp; Abort</button>
+            </div>
+          </div>
+
+          <!-- Inline Time-Travel Fork Drawer -->
+          <div id="fork-drawer" class="fork-drawer hidden">
+            <div class="fork-drawer-head">
+              <strong>Time-Travel Fork from Step <span id="fork-step-label">0</span></strong>
+              <button id="btn-fork-cancel" class="btn-icon">&times;</button>
+            </div>
+            <p class="muted">Branch this run from an earlier verified snapshot with modified policy caps or parameters:</p>
+            <div class="fork-form">
+              <label>
+                <span>Equipment Budget Cap ($)</span>
+                <input id="fork-equip-cap" type="number" value="500" />
+              </label>
+              <label>
+                <span>Travel Budget Cap ($)</span>
+                <input id="fork-travel-cap" type="number" value="650" />
+              </label>
+              <label>
+                <span>Override SKU (optional)</span>
+                <input id="fork-sku" type="text" placeholder="e.g. KB-MECH-75" />
+              </label>
+              <button id="btn-fork-confirm" class="btn btn-primary">Create Fork Branch</button>
+            </div>
+          </div>
+
+          <!-- Hash-Chained Execution Timeline -->
+          <div class="timeline-header">
+            <h3>Verifiable Execution Ledger</h3>
+            <span id="head-hash-display" class="hash-chip">HEAD: genesis</span>
+          </div>
+          <div id="step-timeline" class="step-timeline"></div>
+        </section>
+
+        <!-- RIGHT COLUMN: STEP & SANDBOX INSPECTOR -->
+        <aside class="panel right-inspector">
+          <div class="panel-header">
+            <h2>Step &amp; State Inspector</h2>
+            <span id="inspector-step-badge" class="badge badge-neutral">Overview</span>
+          </div>
+
+          <div id="inspector-content" class="inspector-content">
+            <p class="muted">Run or click any step on the timeline to inspect its cryptographic proof, DOM grounding selector, post-condition assertions, and live multi-site sandbox state.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: OPEN AGENTIC WEB SPEC & MICRO-SITES -->
+    <section id="view-spec" class="view">
+      <div class="spec-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Federated Open Agentic Web Sites</h2>
+            <span class="badge badge-accent">Live Spec Endpoints</span>
+          </div>
+          <p class="muted">Every site below is served live by VeriWeb with a conforming <code>agent-manifest.json</code>, portable <code>network.json</code>, and WebMCP tool contract.</p>
+
+          <div class="site-cards">
+            <div class="site-card">
+              <h3>VeriWeb Hub (Root)</h3>
+              <p class="muted">Multi-site orchestrator &amp; verifiable ledger runtime.</p>
+              <div class="site-links">
+                <a href="/.well-known/agent-manifest.json" target="_blank">/.well-known/agent-manifest.json</a>
+                <a href="/networks/veriweb.network.json" target="_blank">/networks/veriweb.network.json</a>
+                <button class="btn btn-ghost btn-sm" data-load-manifest="/.well-known/agent-manifest.json">Load into Validator</button>
+              </div>
+            </div>
+
+            <div class="site-card">
+              <h3>ShopFlow Commerce</h3>
+              <p class="muted">Storefront with catalog search, cart mutations, and consent-gated checkout.</p>
+              <div class="site-links">
+                <a href="/sites/shopflow" target="_blank">Open Live Page</a>
+                <a href="/sites/shopflow/agent-manifest.json" target="_blank">agent-manifest.json</a>
+                <button class="btn btn-ghost btn-sm" data-load-manifest="/sites/shopflow/agent-manifest.json">Load into Validator</button>
+              </div>
+            </div>
+
+            <div class="site-card">
+              <h3>TravelHub Itinerary</h3>
+              <p class="muted">Flight search, non-stop filters, itinerary hold, and consent-gated ticketing.</p>
+              <div class="site-links">
+                <a href="/sites/travelhub" target="_blank">Open Live Page</a>
+                <a href="/sites/travelhub/agent-manifest.json" target="_blank">agent-manifest.json</a>
+                <button class="btn btn-ghost btn-sm" data-load-manifest="/sites/travelhub/agent-manifest.json">Load into Validator</button>
+              </div>
+            </div>
+
+            <div class="site-card">
+              <h3>ComplianceVault Registry</h3>
+              <p class="muted">NANDA-aligned enterprise policy oracle &amp; cryptographic receipt attestation.</p>
+              <div class="site-links">
+                <a href="/sites/compliance" target="_blank">Open Live Page</a>
+                <a href="/sites/compliance/agent-manifest.json" target="_blank">agent-manifest.json</a>
+                <button class="btn btn-ghost btn-sm" data-load-manifest="/sites/compliance/agent-manifest.json">Load into Validator</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Open Agentic Web Spec Validator</h2>
+            <div class="inline-controls">
+              <select id="validator-type">
+                <option value="manifest">agent-manifest.json</option>
+                <option value="network">.network.json</option>
+              </select>
+              <button id="btn-validate-spec" class="btn btn-primary btn-sm">Validate JSON</button>
+            </div>
+          </div>
+          <textarea id="spec-json-input" class="code-editor" rows="16" spellcheck="false"></textarea>
+          <div id="spec-validation-output" class="validation-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BENCHMARK SUITE -->
+    <section id="view-benchmark" class="view">
+      <div class="panel bench-panel">
+        <div class="panel-header">
+          <div>
+            <h2>VeriWeb Evaluation Benchmark Suite</h2>
+            <p class="muted">Aligned with ModelScope 2027 Agent Execution Engine &amp; WebArena/Mind2Web evaluation metrics.</p>
+          </div>
+          <button id="btn-run-benchmark" class="btn btn-primary">Run Full Benchmark</button>
+        </div>
+
+        <div id="bench-kpis" class="kpi-grid"></div>
+        <div id="bench-table-wrap" class="bench-table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LLM CONFIG MODAL -->
+  <div id="llm-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="panel-header">
+        <h2>Pluggable LLM Planner Backend</h2>
+        <button id="btn-llm-close" class="btn-icon">&times;</button>
+      </div>
+      <p class="muted">Optional: configure any OpenAI-compatible or ModelScope API-Inference endpoint. Stored in server memory only; defaults automatically to zero-config Offline Deterministic mode if blank.</p>
+      <div class="modal-form">
+        <label>
+          <span>Base URL (e.g. https://api-inference.modelscope.cn/v1)</span>
+          <input id="llm-base-url" type="text" placeholder="https://api-inference.modelscope.cn/v1" />
+        </label>
+        <label>
+          <span>Model Name</span>
+          <input id="llm-model" type="text" placeholder="Qwen/Qwen2.5-72B-Instruct" />
+        </label>
+        <label>
+          <span>API Key</span>
+          <input id="llm-api-key" type="password" placeholder="ms-... or sk-..." />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <span id="llm-status-text" class="muted"></span>
+        <button id="btn-llm-save" class="btn btn-primary">Save Config</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "veriweb-agentic-runtime",
+  "version": "1.0.0",
+  "description": "VeriWeb: Open Agentic Web Verifiable Browser & Multi-Site Workflow Runtime with WebMCP planning, hash-chained step ledger, consent gates, time-travel forking, and deterministic replay.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "bench": "node src/bench/benchmark.js"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "webmcp",
+    "agent-manifest",
+    "browser-agent",
+    "verifiable-ledger",
+    "deterministic-replay",
+    "modelscope",
+    "devpost"
+  ]
+}
