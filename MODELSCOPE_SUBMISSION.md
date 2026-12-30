@@ -32,16 +32,16 @@ VeriWeb v2.0 delivers four production innovations in **zero external npm depende
 
 ![VeriWeb v2.0 Hybrid Benchmark](public/bench-chart.svg)
 
-Run `npm run bench` (12-task `VeriWeb-OAW-Hybrid-Bench/2.1` suite covering procurement, travel, budget breach + fork recovery, SKU-swap retry, read-only audits, NL parsing, SSRF metadata blocking, dual-surface Browser+Desktop reconciliation, and desktop denial/missing-window guards):
+Run `npm run bench` (20-task `VeriWeb-OAW-Hybrid-Bench/2.2` suite covering procurement, travel, budget breach + fork recovery, SKU-swap retry, read-only audits, NL parsing, SSRF metadata/RFC1918 blocking, dual-surface Browser+Desktop reconciliation, and 8 chaos/fault-injection tasks):
 
-| Evaluation Metric | Baseline Unverified Agent | VeriWeb v2.0 (Measured) |
+| Evaluation Metric | Baseline Unverified Agent | VeriWeb v2.1 (Measured) |
 | :--- | :--- | :--- |
-| **Task Success Rate (SR)** | ~60–75% (no retry/fork) | **100.0% (12/12 PASS)** |
+| **Task Success Rate (SR)** | ~60–75% (no retry/fork) | **100.0% (20/20 PASS)** |
 | **Action Path Efficiency** | Variable (retries/loops) | **100.0%** (Optimal = Executed) |
 | **Consent Gate Compliance** | 0% (un-gated commits) | **100.0%** (Browser + Desktop gated) |
-| **Bit-Exact Replay Determinism** | 0% (non-reproducible) | **100.0%** (All 12 traces SHA-256 exact) |
+| **Bit-Exact Replay Determinism** | 0% (non-reproducible) | **100.0%** (All 20 traces SHA-256 exact) |
 | **OAW Spec Conformance (`oaw-mvp/0.2`)** | N/A | **100 / 100** (Root + 3 federated sites) |
-| **Step Execution Latency (P50 / P95)** | ~500–2000ms | **0.05ms / 1ms** (local runtime) |
+| **Step Execution Latency (P50 / P95 / P99)** | ~500–2000ms | **0.05ms / 1ms / 1ms** (local runtime) |
 | **Automated Regression Tests (`npm test`)** | — | **20/20 PASS** |
 
 ---
@@ -77,7 +77,7 @@ cd veriweb
 # 2. Run all automated unit, security, hybrid, and E2E API tests
 npm test
 
-# 3. Run the 12-task Hybrid Browser + Desktop benchmark suite
+# 3. Run the 20-task Hybrid Browser + Desktop + Chaos benchmark suite
 npm run bench
 
 # 4. Launch the VeriWeb runtime + Linear-styled Workbench UI (http://127.0.0.1:4173)

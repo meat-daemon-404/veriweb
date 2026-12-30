@@ -33,6 +33,7 @@ function rewriteWorkbenchHtmlForSubpath(html) {
   return html
     .replaceAll(`href="/.well-known/agent-manifest.json"`, `href="./.well-known/agent-manifest.json"`)
     .replaceAll(`href="/styles.css"`, `href="./styles.css"`)
+    .replaceAll(`href="/pitch_slides.html"`, `href="./pitch_slides.html"`)
     .replaceAll(`src="/app.js"`, `src="./app.js"`)
     .replaceAll(`href="/networks/veriweb.network.json"`, `href="./networks/veriweb.network.json"`)
     .replaceAll(`href="/sites/shopflow"`, `href="./sites/shopflow/"`)
@@ -419,6 +420,12 @@ async function main() {
   try {
     const rawArch = await fs.readFile(path.join(ROOT, 'docs/architecture.svg'), 'utf8');
     await writeText('architecture.svg', rawArch);
+  } catch {
+    // Optional if not yet generated
+  }
+  try {
+    const rawDeck = await fs.readFile(path.join(ROOT, 'docs/pitch_slides.html'), 'utf8');
+    await writeText('pitch_slides.html', rawDeck);
   } catch {
     // Optional if not yet generated
   }

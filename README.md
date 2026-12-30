@@ -1,6 +1,7 @@
 # VeriWeb — Open Agentic Web Verifiable Browser & Multi-Site Workflow Runtime
 
 > **Live Open Agentic Web Site**: https://meat-daemon-404.github.io/veriweb/  
+> **Live Judge Pitch Deck**: https://meat-daemon-404.github.io/veriweb/pitch_slides.html  
 > **Live OAW Manifest**: https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json  
 > **Live Open-Source Repository**: https://github.com/meat-daemon-404/veriweb  
 > **Demo Video (YouTube)**: https://youtu.be/1GfTr4l0DT0  
@@ -26,7 +27,7 @@ Open `http://127.0.0.1:4173` in your browser.
 ### 2. Run Automated Tests & Evaluation Benchmark
 ```bash
 npm test    # 20 automated tests (spec, ledger, planner, engine, live SSRF adapter, hybrid desktop UIA, HTTP API)
-npm run bench  # 12-task Hybrid Browser + Desktop evaluation suite (SR, efficiency, consent, P50/P95 latency, determinism)
+npm run bench  # 20-task Hybrid Browser + Desktop + Chaos evaluation suite (SR, efficiency, consent, P50/P95/P99 latency, determinism)
 ```
 
 ### 3. 1-Click 30-Second Guided Judge Demo & Live URL OAW Audit

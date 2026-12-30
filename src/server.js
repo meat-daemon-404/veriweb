@@ -279,7 +279,21 @@ export function createVeriWebServer(options = {}) {
         }
       }
 
-      // 4. Static Workbench UI Assets
+      // 4. Serve Pitch Deck & docs assets (pitch_slides.html, architecture.svg)
+      if (req.method === 'GET' && (pathname === '/pitch_slides.html' || pathname === '/docs/pitch_slides.html')) {
+        const deckPath = path.resolve(__dirname, '../docs/pitch_slides.html');
+        const deckHtml = await fs.readFile(deckPath, 'utf8');
+        return sendHtml(res, 200, deckHtml);
+      }
+      if (req.method === 'GET' && (pathname === '/architecture.svg' || pathname === '/docs/architecture.svg')) {
+        const archPath = path.resolve(__dirname, '../docs/architecture.svg');
+        const archSvg = await fs.readFile(archPath);
+        res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' });
+        res.end(archSvg);
+        return;
+      }
+
+      // 5. Static Workbench UI Assets
       const safePath = pathname === '/' ? '/index.html' : pathname;
       const resolved = path.resolve(PUBLIC_DIR, '.' + safePath);
       if (resolved.startsWith(PUBLIC_DIR)) {

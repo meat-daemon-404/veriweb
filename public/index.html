@@ -23,23 +23,25 @@
     </div>
 
     <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-view="workbench">Workbench</button>
-      <button class="nav-tab" data-view="spec">OAW Spec &amp; Sites</button>
-      <button class="nav-tab" data-view="benchmark">Benchmarks</button>
+      <button class="nav-tab active" data-view="workbench" data-i18n="nav.workbench">Workbench</button>
+      <button class="nav-tab" data-view="spec" data-i18n="nav.spec">OAW Spec &amp; Sites</button>
+      <button class="nav-tab" data-view="benchmark" data-i18n="nav.benchmark">Benchmarks</button>
+      <a class="nav-tab nav-link-tab" href="/pitch_slides.html" target="_blank" data-i18n="nav.slides">Pitch Deck</a>
     </nav>
 
     <div class="topbar-actions">
-      <button id="btn-judge-tour" class="btn btn-tour" title="1-click 30-second interactive judge tour: Consent Gate -> Tamper Detection -> Time-Travel Fork -> Replay -> Live URL Audit">30s Judge Demo</button>
+      <button id="btn-lang-toggle" class="btn btn-ghost" title="Switch language / 切换中英文" aria-label="Switch language">中 / EN</button>
+      <button id="btn-judge-tour" class="btn btn-tour" data-i18n="btn.tour" title="1-click 30-second interactive judge tour: Consent Gate -> Tamper Detection -> Time-Travel Fork -> Replay -> Live URL Audit">30s Judge Demo</button>
       <label class="planner-toggle" title="Switch between zero-config Offline Deterministic Planner and ModelScope Qwen / OpenAI LLM Planner">
-        <span>Planner</span>
+        <span data-i18n="label.planner">Planner</span>
         <select id="planner-mode-select">
-          <option value="deterministic" selected>Offline Deterministic</option>
-          <option value="llm">ModelScope Qwen / OpenAI LLM</option>
+          <option value="deterministic" selected data-i18n="opt.det">Offline Deterministic</option>
+          <option value="llm" data-i18n="opt.llm">ModelScope Qwen / OpenAI LLM</option>
         </select>
       </label>
-      <button id="btn-llm-config" class="btn btn-ghost">LLM Config</button>
+      <button id="btn-llm-config" class="btn btn-ghost" data-i18n="btn.llmConfig">LLM Config</button>
       <label class="btn btn-ghost file-upload-btn">
-        Import
+        <span data-i18n="btn.import">Import</span>
         <input id="input-import-trace" type="file" accept=".json" hidden />
       </label>
     </div>
@@ -68,21 +70,21 @@
         <!-- LEFT COLUMN: LAUNCHER & RUN LINEAGE -->
         <aside class="panel left-rail">
           <div class="panel-header">
-            <h2>Launch Workflow</h2>
-            <span class="badge badge-info">Zero-Config</span>
+            <h2 data-i18n="panel.launch">Launch Workflow</h2>
+            <span class="badge badge-info" data-i18n="badge.zeroconfig">Zero-Config</span>
           </div>
 
           <div id="scenario-list" class="scenario-list"></div>
 
           <div class="custom-goal-box">
-            <label for="custom-goal-input">Custom Multi-Site Goal</label>
+            <label for="custom-goal-input" data-i18n="label.customGoal">Custom Multi-Site Goal</label>
             <textarea id="custom-goal-input" rows="2" placeholder="e.g. Find a quiet ergonomic mouse under $90 on ShopFlow, verify compliance, and checkout."></textarea>
             <div class="custom-goal-row">
               <label class="inline-field">
-                <span>Equip Cap ($)</span>
+                <span data-i18n="label.equipCap">Equip Cap ($)</span>
                 <input id="custom-equip-cap" type="number" value="200" min="50" max="2000" />
               </label>
-              <button id="btn-launch-custom" class="btn btn-primary">Plan &amp; Create</button>
+              <button id="btn-launch-custom" class="btn btn-primary" data-i18n="btn.planCreate">Plan &amp; Create</button>
             </div>
           </div>
 
@@ -90,12 +92,12 @@
 
           <div class="live-url-box">
             <div class="panel-header" style="margin-bottom:0.45rem;">
-              <h2>Live URL OAW Audit</h2>
-              <span class="badge badge-accent">SSRF Guarded</span>
+              <h2 data-i18n="panel.liveAudit">Live URL OAW Audit</h2>
+              <span class="badge badge-accent" data-i18n="badge.ssrf">SSRF Guarded</span>
             </div>
             <div class="live-url-row">
               <input id="live-url-input" type="text" placeholder="https://example.com or /sites/shopflow" />
-              <button id="btn-live-audit" class="btn btn-ghost btn-sm">Audit</button>
+              <button id="btn-live-audit" class="btn btn-ghost btn-sm" data-i18n="btn.audit">Audit</button>
             </div>
             <div class="live-presets">
               <button class="preset-chip" data-live-preset="/sites/shopflow">ShopFlow Live</button>
@@ -107,7 +109,7 @@
           <div class="divider"></div>
 
           <div class="panel-header">
-            <h2>Runs &amp; Fork Lineage</h2>
+            <h2 data-i18n="panel.runs">Runs &amp; Fork Lineage</h2>
             <span id="runs-count" class="muted">0</span>
           </div>
           <div id="runs-list" class="runs-list"></div>
@@ -128,14 +130,14 @@
           </div>
 
           <div class="control-bar">
-            <button id="btn-step" class="btn btn-primary">Step Next</button>
-            <button id="btn-run-all" class="btn btn-accent">Run All</button>
-            <button id="btn-pause" class="btn btn-ghost">Pause</button>
+            <button id="btn-step" class="btn btn-primary" data-i18n="btn.step">Step Next</button>
+            <button id="btn-run-all" class="btn btn-accent" data-i18n="btn.runAll">Run All</button>
+            <button id="btn-pause" class="btn btn-ghost" data-i18n="btn.pause">Pause</button>
             <span class="bar-sep"></span>
-            <button id="btn-verify" class="btn btn-ghost">Verify Chain</button>
-            <button id="btn-replay" class="btn btn-ghost">Replay</button>
-            <button id="btn-tamper" class="btn btn-warn-ghost" title="Simulate a 1-byte tamper in memory to prove SHA-256 chain detection">Tamper Test</button>
-            <button id="btn-export" class="btn btn-ghost">Export JSON</button>
+            <button id="btn-verify" class="btn btn-ghost" data-i18n="btn.verify">Verify Chain</button>
+            <button id="btn-replay" class="btn btn-ghost" data-i18n="btn.replay">Replay</button>
+            <button id="btn-tamper" class="btn btn-warn-ghost" data-i18n="btn.tamper" title="Simulate a 1-byte tamper in memory to prove SHA-256 chain detection">Tamper Test</button>
+            <button id="btn-export" class="btn btn-ghost" data-i18n="btn.export">Export JSON</button>
           </div>
 
           <!-- Verification / Replay Result Banner -->
@@ -144,7 +146,7 @@
           <!-- Cross-Site Human Consent Gate Card -->
           <div id="consent-gate-card" class="consent-card hidden">
             <div class="consent-head">
-              <span class="consent-tag">CROSS-SITE CONSENT GATE</span>
+              <span class="consent-tag" data-i18n="consent.tag">CROSS-SITE CONSENT GATE</span>
               <span id="consent-risk" class="badge badge-warn">FINANCIAL</span>
             </div>
             <h3 id="consent-title">Human approval required before committing action</h3>
@@ -152,9 +154,9 @@
             <pre id="consent-preview" class="code-mini"></pre>
             <div class="consent-actions">
               <input id="consent-note" type="text" placeholder="Optional audit note (recorded in SHA-256 ledger)..." />
-              <button id="btn-consent-approve-run" class="btn btn-accent">Approve &amp; Finish</button>
-              <button id="btn-consent-approve-step" class="btn btn-primary">Approve Step</button>
-              <button id="btn-consent-deny" class="btn btn-danger">Deny &amp; Abort</button>
+              <button id="btn-consent-approve-run" class="btn btn-accent" data-i18n="consent.approveRun">Approve &amp; Finish</button>
+              <button id="btn-consent-approve-step" class="btn btn-primary" data-i18n="consent.approveStep">Approve Step</button>
+              <button id="btn-consent-deny" class="btn btn-danger" data-i18n="consent.deny">Deny &amp; Abort</button>
             </div>
           </div>
 
@@ -184,7 +186,7 @@
 
           <!-- Hash-Chained Execution Timeline -->
           <div class="timeline-header">
-            <h3>Verifiable Execution Ledger</h3>
+            <h3 data-i18n="panel.timeline">Verifiable Execution Ledger</h3>
             <span id="head-hash-display" class="hash-chip">HEAD: genesis</span>
           </div>
           <div id="step-timeline" class="step-timeline"></div>
@@ -193,7 +195,7 @@
         <!-- RIGHT COLUMN: STEP & SANDBOX INSPECTOR -->
         <aside class="panel right-inspector">
           <div class="panel-header">
-            <h2>Step &amp; State Inspector</h2>
+            <h2 data-i18n="panel.inspector">Step &amp; State Inspector</h2>
             <span id="inspector-step-badge" class="badge badge-neutral">Overview</span>
           </div>
 
@@ -279,10 +281,10 @@
       <div class="panel bench-panel">
         <div class="panel-header">
           <div>
-            <h2>VeriWeb Evaluation Benchmark Suite</h2>
-            <p class="muted">Aligned with ModelScope 2027 Agent Execution Engine &amp; WebArena/Mind2Web evaluation metrics.</p>
+            <h2 data-i18n="bench.title">VeriWeb Evaluation Benchmark Suite</h2>
+            <p class="muted" data-i18n="bench.sub">Aligned with ModelScope 2027 Track 5.2 Hybrid Execution Engine &amp; WebArena/Mind2Web metrics (20 tasks + chaos fault injection).</p>
           </div>
-          <button id="btn-run-benchmark" class="btn btn-primary">Run Full Benchmark</button>
+          <button id="btn-run-benchmark" class="btn btn-primary" data-i18n="bench.run">Run Full Benchmark</button>
         </div>
 
         <div id="bench-kpis" class="kpi-grid"></div>

@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "MODELSCOPE_SUBMISSION.md",
     "DESIGN.md",
     "docs/architecture.svg",
+    "docs/pitch_slides.html",
     "public/bench-chart.svg",
     "public/index.html",
     "public/styles.css",

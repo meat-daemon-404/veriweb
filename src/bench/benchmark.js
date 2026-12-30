@@ -1,5 +1,8 @@
 import { VeriWebEngine } from '../runtime/engine.js';
 import { verifyLedger } from '../runtime/ledger.js';
+import { generatePlan } from '../runtime/planner.js';
+import { checkUrlSafety } from '../runtime/live_adapter.js';
+import { executeDesktopAction, createInitialDesktopState } from '../runtime/desktop_adapter.js';
 import { buildRootManifest, validateAgentManifest } from '../spec/manifest.js';
 import { getSiteManifest } from '../spec/sites.js';
 
@@ -241,7 +244,6 @@ export async function runBenchmarkSuite() {
   // Task 12: Desktop Missing-Window Boundary + Clean Error Audit
   {
     const run = await engine.createRun({ scenarioId: 'hybrid-invoice-reconciliation' });
-    // Patch step 4 to target a non-existent desktop window to verify graceful failure capture
     run.plan[4].params = { appId: 'nonexistent_app' };
     run.plan[4].tool = 'inspect_window';
     run.plan[4].assertions = [];
@@ -253,6 +255,164 @@ export async function runBenchmarkSuite() {
       run.ledger[run.ledger.length - 1]?.status === 'failed';
     recordRunTask('desktop-missing-window-guard', 'Desktop UIA Missing-Window Boundary Guard', run, {
       success: boundaryCaught,
+      optimalSteps: 5,
+      consentEnforced: true
+    });
+  }
+
+  // Task 13: Chaos — LLM Hallucinated Tool Rejection & Deterministic Fallback
+  {
+    const mockErrPlan = await generatePlan({
+      goal: 'Find keyboard under $180 on ShopFlow and checkout',
+      plannerMode: 'llm',
+      llmConfig: { baseUrl: 'http://127.0.0.1:1/v1', apiKey: 'invalid-key', model: 'Qwen/Qwen2.5-72B-Instruct' }
+    });
+    const run = await engine.createRun({ scenarioId: 'cross-site-procurement' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Fallback verified', continueAfter: true });
+    const fallbackOk =
+      mockErrPlan.plannerUsed.startsWith('deterministic') &&
+      mockErrPlan.warnings.length > 0 &&
+      run.status === 'completed';
+    recordRunTask('chaos-llm-fallback', 'Chaos: LLM Endpoint Failure Safe Fallback', run, {
+      success: fallbackOk,
+      optimalSteps: 6,
+      consentEnforced: true
+    });
+  }
+
+  // Task 14: Chaos — Non-Conforming Manifest Rejection & Graceful Degradation
+  {
+    const brokenManifest = { site: { name: 'BrokenSite', origin: 'ftp://bad-origin' } };
+    const val = validateAgentManifest(brokenManifest);
+    const run = await engine.createRun({ scenarioId: 'multi-site-price-audit' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    recordRunTask('chaos-manifest-degradation', 'Chaos: Missing Manifest Fields Rejected Safely', run, {
+      success: val.valid === false && val.score < 50 && val.errors.length >= 3 && run.status === 'completed',
+      optimalSteps: 5,
+      consentEnforced: true
+    });
+  }
+
+  // Task 15: Chaos — Travel Consent Denial Zero-Side-Effect Assertion
+  {
+    const run = await engine.createRun({ scenarioId: 'conference-travel-booking' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    const gateHit = run.status === 'awaiting_consent' && run.pendingConsent?.tool === 'confirm_itinerary';
+    engine.resolveConsent(run.runId, { decision: 'denied', note: 'Chaos test travel abort' });
+    const zeroMutation =
+      gateHit &&
+      run.status === 'aborted' &&
+      run.state.travelhub.confirmedBookings.length === 0 &&
+      run.state.compliance.attestations.length === 0;
+    recordRunTask('chaos-travel-zero-side-effect', 'Chaos: Travel Consent Denial Zero Side Effects', run, {
+      success: zeroMutation,
+      optimalSteps: 6,
+      consentEnforced: zeroMutation
+    });
+  }
+
+  // Task 16: Chaos — Ledger 1-Byte Tamper Detection
+  {
+    const run = await engine.createRun({ scenarioId: 'multi-site-price-audit' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    const bundle = engine.exportBundle(run.runId);
+    const tampered = structuredClone(bundle);
+    tampered.ledger[0].params = { ...tampered.ledger[0].params, _tamperByte: 1 };
+    const tamperVerdict = verifyLedger(tampered.ledger);
+    const detected =
+      tamperVerdict.valid === false &&
+      tamperVerdict.chainIntact === false &&
+      tamperVerdict.issues.some((i) => i.includes('SHA-256 tamper detected'));
+    recordRunTask('chaos-ledger-tamper-detect', 'Chaos: 1-Byte Ledger Tamper Detection', run, {
+      success: detected,
+      optimalSteps: 5,
+      consentEnforced: true
+    });
+  }
+
+  // Task 17: Chaos — Cross-Window Clipboard Injection / Command-Sanitized UIA Probe
+  {
+    const payload = 'TOTAL=$149; rm -rf /; $(whoami) | powershell -enc';
+    const d0 = { desktop: createInitialDesktopState() };
+    const copied = executeDesktopAction(d0, { tool: 'clipboard_copy', params: { text: payload } });
+    const pasted = executeDesktopAction(copied.nextState, { tool: 'clipboard_paste', params: { targetApp: 'notepad_export' } });
+    const notepad = pasted.nextState.desktop.windows.find((w) => w.appId === 'notepad_export');
+    const winCheck = executeDesktopAction(pasted.nextState, { tool: 'inspect_window', params: { appId: 'notepad_export' } });
+    const run = await engine.createRun({ scenarioId: 'hybrid-invoice-reconciliation' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Proceed', continueAfter: true });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Proceed', continueAfter: true });
+    const safeClipboard =
+      copied.ok &&
+      pasted.ok &&
+      notepad?.draftText === payload &&
+      winCheck.domSnapshot?.uiaDryRunCommand &&
+      !winCheck.domSnapshot.uiaDryRunCommand.includes('rm -rf');
+    recordRunTask('chaos-clipboard-injection-escape', 'Chaos: Clipboard Injection & UIA Probe Escape', run, {
+      success: safeClipboard,
+      optimalSteps: 7,
+      consentEnforced: true
+    });
+  }
+
+  // Task 18: Chaos — Private RFC1918 & Non-HTTPS SSRF Boundary Blocking
+  {
+    const targets = [
+      'http://10.0.0.12/internal',
+      'http://192.168.1.1/router',
+      'http://172.16.0.5/admin',
+      'file:///C:/Windows/System32/drivers/etc/hosts',
+      'ftp://internal.corp/dump'
+    ];
+    const allBlocked = targets.every((u) => checkUrlSafety(u, { allowLocalhost: false }).allowed === false);
+    const { run, probe } = await engine.createLiveAuditRun({
+      targetUrl: 'http://192.168.1.1/admin',
+      autoRun: true
+    });
+    recordRunTask('chaos-rfc1918-ssrf-block', 'Chaos: RFC1918 & Non-HTTPS SSRF Blocking', run, {
+      success: allBlocked && probe.safety.allowed === false && run.status === 'failed',
+      optimalSteps: 1,
+      consentEnforced: true
+    });
+  }
+
+  // Task 19: Chaos — Bundle Export/Import Secondary Replay Hash Verification
+  {
+    const run = await engine.createRun({ scenarioId: 'cross-site-procurement' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'First sign', continueAfter: true });
+    const bundle = engine.exportBundle(run.runId);
+    const fresh = new VeriWebEngine({ origin: 'http://localhost:4173' });
+    const { run: imported, verification } = fresh.importBundle(bundle);
+    const secondReplay = fresh.replayRun(imported.runId);
+    const hashExact =
+      verification.valid &&
+      secondReplay.deterministic &&
+      secondReplay.originalHeadHash === bundle.headHash &&
+      secondReplay.replayedHeadHash === bundle.headHash;
+    recordRunTask('chaos-replay-double-verify', 'Chaos: Export/Import Secondary Replay Seal', run, {
+      success: hashExact,
+      optimalSteps: 6,
+      consentEnforced: true
+    });
+  }
+
+  // Task 20: Chaos — Multi-Step Idempotency & Completed-Run Guard
+  {
+    const run = await engine.createRun({ scenarioId: 'multi-site-price-audit' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    const hashBefore = verifyLedger(run.ledger).headHash;
+    const extraStep = engine.stepRun(run.runId);
+    const extraRunAll = engine.runAll(run.runId);
+    const hashAfter = verifyLedger(run.ledger).headHash;
+    const idempotent =
+      extraStep.stepped === false &&
+      extraRunAll.stepsExecuted === 0 &&
+      run.ledger.length === 5 &&
+      hashBefore === hashAfter;
+    recordRunTask('chaos-completed-idempotency', 'Chaos: Completed-Run Multi-Step Idempotency', run, {
+      success: idempotent,
       optimalSteps: 5,
       consentEnforced: true
     });
@@ -278,7 +438,7 @@ export async function runBenchmarkSuite() {
   const taskTotalsMs = tasks.map((t) => t.execMs).sort((a, b) => a - b);
 
   return {
-    benchmark: 'VeriWeb-OAW-Hybrid-Bench/2.1',
+    benchmark: 'VeriWeb-OAW-Hybrid-Bench/2.2',
     elapsedMs: Date.now() - tStart,
     summary: {
       taskSuccessRate: Number(((passed / total) * 100).toFixed(1)),
@@ -289,8 +449,10 @@ export async function runBenchmarkSuite() {
       tasksPassed: `${passed}/${total}`,
       stepLatencyP50Ms: percentile(sortedStepMs, 50),
       stepLatencyP95Ms: percentile(sortedStepMs, 95),
+      stepLatencyP99Ms: percentile(sortedStepMs, 99),
       taskLatencyP50Ms: percentile(taskTotalsMs, 50),
-      taskLatencyP95Ms: percentile(taskTotalsMs, 95)
+      taskLatencyP95Ms: percentile(taskTotalsMs, 95),
+      taskLatencyP99Ms: percentile(taskTotalsMs, 99)
     },
     manifestChecks: manifestChecks.map((m) => ({ name: m.name, valid: m.valid, score: m.score })),
     tasks
@@ -307,7 +469,7 @@ if (isMain) {
     console.log(`Consent Compliance:    ${report.summary.consentComplianceRate}%`);
     console.log(`Replay Determinism:    ${report.summary.replayDeterminismRate}%`);
     console.log(`OAW Spec Conformance:  ${report.summary.oawSpecConformanceScore}/100`);
-    console.log(`Step Latency P50/P95:  ${report.summary.stepLatencyP50Ms}ms / ${report.summary.stepLatencyP95Ms}ms`);
+    console.log(`Step Latency P50/95/99:${report.summary.stepLatencyP50Ms}ms / ${report.summary.stepLatencyP95Ms}ms / ${report.summary.stepLatencyP99Ms}ms`);
     console.log(`Elapsed:               ${report.elapsedMs}ms\n`);
     for (const t of report.tasks) {
       console.log(

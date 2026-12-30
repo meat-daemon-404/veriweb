@@ -25,7 +25,7 @@ export async function generateBenchChartSvg() {
     { label: 'Success Rate', value: `${s.taskSuccessRate}%` },
     { label: 'Consent Gate', value: `${s.consentComplianceRate}%` },
     { label: 'Replay Match', value: `${s.replayDeterminismRate}%` },
-    { label: 'Step P50 / P95', value: `${s.stepLatencyP50Ms}/${s.stepLatencyP95Ms}ms` }
+    { label: 'P50 / P95 / P99', value: `${s.stepLatencyP50Ms}/${s.stepLatencyP95Ms}/${s.stepLatencyP99Ms}ms` }
   ];
 
   const kpiCards = kpis

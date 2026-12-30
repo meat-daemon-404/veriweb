@@ -8,8 +8,125 @@ const state = {
   activeRun: null,
   selectedStepIndex: null,
   forkTargetStep: null,
-  plannerMode: 'deterministic'
+  plannerMode: 'deterministic',
+  lang: localStorage.getItem('veriweb_lang') === 'zh' ? 'zh' : 'en'
 };
+
+const I18N = {
+  en: {
+    'nav.workbench': 'Workbench',
+    'nav.spec': 'OAW Spec & Sites',
+    'nav.benchmark': 'Benchmarks',
+    'nav.slides': 'Pitch Deck',
+    'btn.tour': '30s Judge Demo',
+    'label.planner': 'Planner',
+    'opt.det': 'Offline Deterministic',
+    'opt.llm': 'ModelScope Qwen / OpenAI LLM',
+    'btn.llmConfig': 'LLM Config',
+    'btn.import': 'Import',
+    'panel.launch': 'Launch Workflow',
+    'badge.zeroconfig': 'Zero-Config',
+    'label.customGoal': 'Custom Multi-Site Goal',
+    'label.equipCap': 'Equip Cap ($)',
+    'btn.planCreate': 'Plan & Create',
+    'panel.liveAudit': 'Live URL OAW Audit',
+    'badge.ssrf': 'SSRF Guarded',
+    'btn.audit': 'Audit',
+    'panel.runs': 'Runs & Fork Lineage',
+    'btn.step': 'Step Next',
+    'btn.runAll': 'Run All',
+    'btn.pause': 'Pause',
+    'btn.verify': 'Verify Chain',
+    'btn.replay': 'Replay',
+    'btn.tamper': 'Tamper Test',
+    'btn.export': 'Export JSON',
+    'consent.tag': 'CROSS-SITE CONSENT GATE',
+    'consent.approveRun': 'Approve & Finish',
+    'consent.approveStep': 'Approve Step',
+    'consent.deny': 'Deny & Abort',
+    'panel.timeline': 'Verifiable Execution Ledger',
+    'panel.inspector': 'Step & State Inspector',
+    'bench.title': 'VeriWeb Evaluation Benchmark Suite',
+    'bench.sub': 'Aligned with ModelScope 2027 Track 5.2 Hybrid Execution Engine & WebArena/Mind2Web metrics (20 tasks + chaos fault injection).',
+    'bench.run': 'Run Full Benchmark',
+    'bench.running': 'Running...'
+  },
+  zh: {
+    'nav.workbench': '工作台',
+    'nav.spec': 'OAW 规范与站点',
+    'nav.benchmark': '基准评测',
+    'nav.slides': '路演幻灯片',
+    'btn.tour': '30秒评委演示',
+    'label.planner': '规划器',
+    'opt.det': '离线确定性引擎',
+    'opt.llm': '魔搭 Qwen / OpenAI 大模型',
+    'btn.llmConfig': '模型配置',
+    'btn.import': '导入轨迹',
+    'panel.launch': '启动工作流',
+    'badge.zeroconfig': '零配置',
+    'label.customGoal': '自定义跨站目标',
+    'label.equipCap': '设备上限 ($)',
+    'btn.planCreate': '规划并创建',
+    'panel.liveAudit': '实时 URL OAW 审计',
+    'badge.ssrf': 'SSRF 防护',
+    'btn.audit': '审计',
+    'panel.runs': '运行记录与分叉谱系',
+    'btn.step': '单步执行',
+    'btn.runAll': '全部运行',
+    'btn.pause': '暂停',
+    'btn.verify': '校验哈希链',
+    'btn.replay': '确定性重放',
+    'btn.tamper': '篡改检测测试',
+    'btn.export': '导出 JSON',
+    'consent.tag': '跨端人工同意闸门',
+    'consent.approveRun': '批准并完成',
+    'consent.approveStep': '批准单步',
+    'consent.deny': '拒绝并中止',
+    'panel.timeline': '可验证执行账本',
+    'panel.inspector': '步骤与状态检查器',
+    'bench.title': 'VeriWeb 混合执行评测基准',
+    'bench.sub': '对齐魔搭 2027 赛道 5.2 混合执行引擎与 WebArena/Mind2Web 指标（含 20 项故障注入与混沌测试）。',
+    'bench.run': '运行全量基准',
+    'bench.running': '评测中...'
+  }
+};
+
+const SCENARIO_ZH = {
+  'cross-site-procurement': ['跨站采购与合规存证', 'ShopFlow + ComplianceVault · 6 步 · 1 道人工审批闸门'],
+  'hybrid-invoice-reconciliation': ['浏览器 + 桌面混合发票对账', 'ShopFlow + 桌面 UIA（表格/资源管理器）+ ComplianceVault · 7 步 · 2 道审批'],
+  'hybrid-travel-expense-sync': ['混合差旅预订与桌面报销同步', 'TravelHub + 桌面 UIA（剪贴板/记事本/表单）+ ComplianceVault · 9 步 · 2 道审批'],
+  'conference-travel-booking': ['会议差旅规划 (2027 年 1 月)', 'TravelHub + ComplianceVault · 6 步 · 1 道人工审批闸门'],
+  'policy-violation-guard': ['预算越界拦截与时间旅行分叉演示', 'ShopFlow + ComplianceVault · 演示失败捕获与策略分叉恢复'],
+  'multi-site-price-audit': ['只读多站点发现与信任审计', '全 3 个 OAW 联邦微站点 · 5 步 · 0 道审批']
+};
+
+function t(key) {
+  return I18N[state.lang]?.[key] || I18N.en[key] || key;
+}
+
+function applyI18n() {
+  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (key) el.textContent = t(key);
+  });
+  const langBtn = $('btn-lang-toggle');
+  if (langBtn) langBtn.textContent = state.lang === 'zh' ? 'EN / 中' : '中 / EN';
+  if ($('custom-goal-input')) {
+    $('custom-goal-input').placeholder =
+      state.lang === 'zh'
+        ? '例如：在 ShopFlow 查找 $90 以下静音人体工学鼠标，校验合规并结账。'
+        : 'e.g. Find a quiet ergonomic mouse under $90 on ShopFlow, verify compliance, and checkout.';
+  }
+  if ($('consent-note')) {
+    $('consent-note').placeholder =
+      state.lang === 'zh'
+        ? '可选审批备注（将写入 SHA-256 账本）...'
+        : 'Optional audit note (recorded in SHA-256 ledger)...';
+  }
+  if (state.scenarios.length) renderScenarios();
+  if (state.activeRun) renderActiveRun();
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -60,22 +177,29 @@ document.querySelectorAll('.nav-tab').forEach((btn) => {
 });
 
 /* ---------------- Scenarios & Runs ---------------- */
-async function loadScenarios() {
-  const { scenarios } = await api('/api/scenarios');
-  state.scenarios = scenarios;
-  $('scenario-list').innerHTML = scenarios
-    .map(
-      (s) => `
+function renderScenarios() {
+  $('scenario-list').innerHTML = state.scenarios
+    .map((s) => {
+      const zh = state.lang === 'zh' ? SCENARIO_ZH[s.id] : null;
+      const title = zh ? zh[0] : s.title;
+      const sub = zh ? zh[1] : s.subtitle;
+      return `
       <button class="scenario-card" data-scenario="${escapeHtml(s.id)}">
-        <div class="scenario-card-title">${escapeHtml(s.title)}</div>
-        <div class="scenario-card-sub">${escapeHtml(s.subtitle)}</div>
-      </button>`
-    )
+        <div class="scenario-card-title">${escapeHtml(title)}</div>
+        <div class="scenario-card-sub">${escapeHtml(sub)}</div>
+      </button>`;
+    })
     .join('');
 
   document.querySelectorAll('.scenario-card').forEach((card) => {
     card.addEventListener('click', () => launchScenario(card.dataset.scenario));
   });
+}
+
+async function loadScenarios() {
+  const { scenarios } = await api('/api/scenarios');
+  state.scenarios = scenarios;
+  renderScenarios();
 }
 
 async function loadRuns(selectRunId = null) {
@@ -550,20 +674,22 @@ $('btn-validate-spec').addEventListener('click', validateSpecEditor);
 async function runBenchmarkUi() {
   const btn = $('btn-run-benchmark');
   btn.disabled = true;
-  btn.textContent = 'Running...';
+  btn.textContent = t('bench.running');
   try {
     const report = await api('/api/benchmark', { method: 'POST', body: '{}' });
     const s = report.summary;
+    const isZh = state.lang === 'zh';
     $('bench-kpis').innerHTML = `
-      <div class="kpi-card"><div class="kpi-label">Task Success Rate (SR)</div><div class="kpi-value">${s.taskSuccessRate}%</div></div>
-      <div class="kpi-card"><div class="kpi-label">Action Path Efficiency</div><div class="kpi-value">${s.actionPathEfficiency}%</div></div>
-      <div class="kpi-card"><div class="kpi-label">Consent Compliance</div><div class="kpi-value">${s.consentComplianceRate}%</div></div>
-      <div class="kpi-card"><div class="kpi-label">Replay Determinism</div><div class="kpi-value">${s.replayDeterminismRate}%</div></div>
-      <div class="kpi-card"><div class="kpi-label">OAW Spec Score</div><div class="kpi-value">${s.oawSpecConformanceScore}/100</div></div>`;
+      <div class="kpi-card"><div class="kpi-label">${isZh ? '任务通过数' : 'Tasks Passed'}</div><div class="kpi-value">${escapeHtml(s.tasksPassed)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">${isZh ? '任务成功率 (SR)' : 'Task Success Rate (SR)'}</div><div class="kpi-value">${s.taskSuccessRate}%</div></div>
+      <div class="kpi-card"><div class="kpi-label">${isZh ? '审批合规率' : 'Consent Compliance'}</div><div class="kpi-value">${s.consentComplianceRate}%</div></div>
+      <div class="kpi-card"><div class="kpi-label">${isZh ? '重放确定性' : 'Replay Determinism'}</div><div class="kpi-value">${s.replayDeterminismRate}%</div></div>
+      <div class="kpi-card"><div class="kpi-label">${isZh ? '步骤延迟 P50/95/99' : 'Step P50 / P95 / P99'}</div><div class="kpi-value" style="font-size:18px">${s.stepLatencyP50Ms}/${s.stepLatencyP95Ms}/${s.stepLatencyP99Ms}ms</div></div>
+      <div class="kpi-card"><div class="kpi-label">${isZh ? 'OAW 规范评分' : 'OAW Spec Score'}</div><div class="kpi-value">${s.oawSpecConformanceScore}/100</div></div>`;
 
     $('bench-table-wrap').innerHTML = `
       <table class="bench-table">
-        <thead><tr><th>Benchmark Task</th><th>Result</th><th>Steps (Exec / Opt)</th><th>Consent Gate</th><th>Replay Match</th><th>Head SHA-256</th></tr></thead>
+        <thead><tr><th>${isZh ? '评测任务' : 'Benchmark Task'}</th><th>${isZh ? '结果' : 'Result'}</th><th>${isZh ? '步数 (实际/最优)' : 'Steps (Exec / Opt)'}</th><th>${isZh ? '审批闸门' : 'Consent Gate'}</th><th>${isZh ? '重放一致性' : 'Replay Match'}</th><th>${isZh ? '头部 SHA-256' : 'Head SHA-256'}</th></tr></thead>
         <tbody>
           ${report.tasks
             .map(
@@ -572,8 +698,8 @@ async function runBenchmarkUi() {
                 <td><strong>${escapeHtml(t.title)}</strong><div class="muted mono" style="font-size:11px">${escapeHtml(t.id)}</div></td>
                 <td><span class="badge ${t.success ? 'badge-accent' : 'badge-danger'}">${t.success ? 'PASS' : 'FAIL'}</span></td>
                 <td class="mono">${t.stepsExecuted} / ${t.optimalSteps}</td>
-                <td>${t.consentEnforced ? 'Enforced' : 'Missed'}</td>
-                <td>${t.deterministicReplay ? '100% Bit-Exact' : 'Mismatch'}</td>
+                <td>${t.consentEnforced ? (isZh ? '已强制拦截' : 'Enforced') : (isZh ? '漏拦' : 'Missed')}</td>
+                <td>${t.deterministicReplay ? (isZh ? '100% 逐比特一致' : '100% Bit-Exact') : 'Mismatch'}</td>
                 <td class="mono">${escapeHtml(t.headHash)}</td>
               </tr>`
             )
@@ -582,7 +708,7 @@ async function runBenchmarkUi() {
       </table>`;
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Run Full Benchmark';
+    btn.textContent = t('bench.run');
   }
 }
 
@@ -845,8 +971,18 @@ $('btn-tour-close').addEventListener('click', () => {
   $('judge-tour-hud').classList.add('hidden');
 });
 
+$('btn-lang-toggle')?.addEventListener('click', () => {
+  state.lang = state.lang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('veriweb_lang', state.lang);
+  applyI18n();
+  if ($('view-benchmark').classList.contains('active')) {
+    runBenchmarkUi();
+  }
+});
+
 /* ---------------- Bootstrap ---------------- */
 async function init() {
+  applyI18n();
   await loadScenarios();
   await loadRuns();
   const params = new URLSearchParams(window.location.search);

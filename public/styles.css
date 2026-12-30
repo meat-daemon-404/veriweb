@@ -155,6 +155,10 @@ code, pre, .mono {
   color: var(--ink-muted);
 }
 
+.nav-link-tab {
+  text-decoration: none;
+}
+
 .nav-tab.active {
   background: var(--surface-2);
   border-color: var(--hairline-strong);
