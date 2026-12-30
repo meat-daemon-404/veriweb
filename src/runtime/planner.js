@@ -44,6 +44,14 @@ export const SCENARIOS = [
     defaultPolicyOverrides: { equipmentLimit: 200, travelLimit: 650, approvedTier: 'standard' }
   },
   {
+    id: 'hybrid-travel-expense-sync',
+    title: 'Hybrid Travel Booking & Desktop Expense Report',
+    subtitle: 'TravelHub + Desktop UIA (Clipboard/Notepad/Form) + ComplianceVault · 9 steps · 2 Consent Gates',
+    goal: 'Book a direct SEA->SFO flight <= $650 on TravelHub, verify travel policy, copy itinerary to OS Clipboard, paste into Desktop Notepad, submit expense form, and seal attestation.',
+    optimalSteps: 9,
+    defaultPolicyOverrides: { equipmentLimit: 200, travelLimit: 650, approvedTier: 'standard' }
+  },
+  {
     id: 'conference-travel-booking',
     title: 'Conference Travel Planner (Jan 2027)',
     subtitle: 'TravelHub + ComplianceVault · 6 steps · 1 Consent Gate',
@@ -206,6 +214,76 @@ export function buildDeterministicPlan({ scenarioId, goal = '', overrides = {} }
         tool: 'record_attestation',
         description: 'Browser DOM: Seal cross-app Browser + Desktop reconciliation attestation on ComplianceVault.',
         params: { subject: 'hybrid_browser_desktop_reconciliation' },
+        assertions: [{ type: 'attestation_recorded' }]
+      })
+    ];
+    return { plannerUsed: 'deterministic', warnings: [], steps };
+  }
+
+  if (scenarioId === 'hybrid-travel-expense-sync') {
+    const maxPrice = overrides.maxPrice ?? 650;
+    const steps = [
+      makeStep(0, {
+        siteId: 'compliance',
+        tool: 'verify_manifest_trust',
+        description: 'Verify TravelHub & ComplianceVault OAW manifests before hybrid booking.',
+        params: { sites: ['travelhub', 'compliance'] },
+        assertions: [{ type: 'manifests_trusted' }]
+      }),
+      makeStep(1, {
+        siteId: 'travelhub',
+        tool: 'search_flights',
+        description: 'Browser DOM: Search SEA -> SFO flights on TravelHub.',
+        params: { from: 'SEA', to: 'SFO', date: '2027-01-10' },
+        assertions: [{ type: 'min_matches', value: 1 }]
+      }),
+      makeStep(2, {
+        siteId: 'travelhub',
+        tool: 'filter_flights',
+        description: `Browser DOM: Filter direct flights <= $${maxPrice}.`,
+        params: { nonStopOnly: true, maxPrice },
+        assertions: [{ type: 'min_matches', value: 1 }, { type: 'price_lte', value: maxPrice }]
+      }),
+      makeStep(3, {
+        siteId: 'travelhub',
+        tool: 'hold_itinerary',
+        description: 'Browser DOM: Hold lowest-cost direct flight.',
+        params: {},
+        assertions: [{ type: 'flight_held' }]
+      }),
+      makeStep(4, {
+        siteId: 'compliance',
+        tool: 'check_budget_policy',
+        description: 'Browser DOM: Verify held itinerary against travel spending policy.',
+        params: { category: 'travel' },
+        assertions: [{ type: 'policy_compliant' }]
+      }),
+      makeStep(5, {
+        siteId: 'desktop',
+        tool: 'clipboard_copy',
+        description: 'Desktop UIA: Copy verified travel itinerary summary to OS Clipboard.',
+        params: { sourceApp: 'travelhub', text: 'TRAVEL|SEA->SFO|2027-01-10|OA-207|$495' },
+        assertions: [{ type: 'field_truthy', field: 'clipboardText' }]
+      }),
+      makeStep(6, {
+        siteId: 'desktop',
+        tool: 'clipboard_paste',
+        description: 'Desktop UIA: Paste itinerary into Notepad Expense Draft (Human Consent Gate #1).',
+        params: { targetApp: 'notepad_export' },
+        assertions: [{ type: 'field_truthy', field: 'pasted' }]
+      }),
+      makeStep(7, {
+        siteId: 'desktop',
+        tool: 'submit_form',
+        description: 'Desktop UIA: Submit Enterprise Expense Reimbursement form (Human Consent Gate #2).',
+        params: { formName: 'Travel_Expense_2027_Q1' },
+        assertions: [{ type: 'desktop_form_submitted' }]
+      }),
+      makeStep(8, {
+        siteId: 'compliance',
+        tool: 'record_attestation',
+        description: 'Browser DOM: Seal hybrid travel + desktop expense attestation on ComplianceVault.',
+        params: { subject: 'hybrid_travel_expense_sync' },
         assertions: [{ type: 'attestation_recorded' }]
       })
     ];

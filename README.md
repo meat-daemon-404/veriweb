@@ -7,6 +7,7 @@
 > **Dual-Submission Prototype**: Devpost **Open Agentic Web Challenge ($10K, Jan 2027)** & ModelScope **魔搭 AI 公开赛 2027 (Track 5.2: Hybrid Desktop & Browser Execution Engine)**  
 > **Zero external npm dependencies · Zero-config 30-second offline judge mode · Pluggable ModelScope Qwen / OpenAI LLM backend**
 
+![VeriWeb v2.0 Architecture](docs/architecture.svg)
 ![VeriWeb v2.0 Hybrid Browser + Desktop Benchmark](public/bench-chart.svg)
 
 ---
@@ -24,8 +25,8 @@ Open `http://127.0.0.1:4173` in your browser.
 
 ### 2. Run Automated Tests & Evaluation Benchmark
 ```bash
-npm test    # 19 automated tests (spec, ledger, planner, engine, live SSRF adapter, hybrid desktop UIA, HTTP API)
-npm run bench  # 8-task Hybrid Browser + Desktop evaluation suite (SR, efficiency, consent, determinism)
+npm test    # 20 automated tests (spec, ledger, planner, engine, live SSRF adapter, hybrid desktop UIA, HTTP API)
+npm run bench  # 12-task Hybrid Browser + Desktop evaluation suite (SR, efficiency, consent, P50/P95 latency, determinism)
 ```
 
 ### 3. 1-Click 30-Second Guided Judge Demo & Live URL OAW Audit
@@ -120,8 +121,9 @@ test/
 └── *.test.js               # 12 automated tests (node --test)
 ```
 
-### Demo Video
+### Demo Video & ModelScope Mirror
 - Automated 1280x720 walkthrough recording: `demo/veriweb-demo.mp4` (regeneratable anytime via `python scripts/record_demo.py`).
+- ModelScope mirror packager: `python scripts/prepare_modelscope_mirror.py` (outputs `outputs/modelscope_mirror/` and `outputs/modelscope_mirror_manifest.json`).
 
 ## License
 MIT License — see [LICENSE](./LICENSE).

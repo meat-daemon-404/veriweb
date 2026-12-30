@@ -8,3 +8,4 @@ Thumbs.db
 demo/*.webm
 tmp/
 docs_pages/
+outputs/modelscope_mirror/

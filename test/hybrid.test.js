@@ -79,11 +79,67 @@ test('Hybrid Browser + Desktop workflow enforces dual Consent Gates, blocks deni
   assert.equal(engine.replayRun(deniedRun.runId).deterministic, true);
 });
 
-test('8-task Hybrid Browser + Desktop evaluation benchmark suite passes 8/8 at 100%', async () => {
+test('12-task Hybrid Browser + Desktop evaluation benchmark suite passes 12/12 at 100% with P50/P95 latency metrics', async () => {
   const report = await runBenchmarkSuite();
-  assert.equal(report.tasks.length, 8);
-  assert.equal(report.summary.tasksPassed, '8/8');
+  assert.equal(report.tasks.length, 12);
+  assert.equal(report.summary.tasksPassed, '12/12');
   assert.equal(report.summary.taskSuccessRate, 100);
   assert.equal(report.summary.consentComplianceRate, 100);
   assert.equal(report.summary.replayDeterminismRate, 100);
+  assert.ok(typeof report.summary.stepLatencyP50Ms === 'number');
+  assert.ok(typeof report.summary.stepLatencyP95Ms === 'number');
+  assert.ok(report.summary.stepLatencyP95Ms >= report.summary.stepLatencyP50Ms);
+});
+
+test('Hybrid travel + desktop expense sync scenario executes end-to-end across HTTP API with dual gates and deterministic replay', async () => {
+  const { createVeriWebServer } = await import('../src/server.js');
+  const { server } = createVeriWebServer({ seedDemo: false });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+
+  try {
+    const hybridRes = await fetch(`${base}/api/hybrid/contract`);
+    assert.equal(hybridRes.status, 200);
+    const contract = await hybridRes.json();
+    assert.equal(contract.adapter_id, 'veriweb.hybrid.computer_browser');
+
+    const createRes = await fetch(`${base}/api/runs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scenarioId: 'hybrid-travel-expense-sync' })
+    });
+    assert.equal(createRes.status, 201);
+    const { run } = await createRes.json();
+
+    const p1 = await (await fetch(`${base}/api/runs/${run.runId}/run-all`, { method: 'POST', body: '{}' })).json();
+    assert.equal(p1.awaitingConsent, true);
+    assert.equal(p1.consent.tool, 'clipboard_paste');
+
+    const c1 = await (
+      await fetch(`${base}/api/runs/${run.runId}/consent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ decision: 'approved', note: 'Allow clipboard paste', continueAfter: true })
+      })
+    ).json();
+    assert.equal(c1.run.status, 'awaiting_consent');
+    assert.equal(c1.run.pendingConsent.tool, 'submit_form');
+
+    const c2 = await (
+      await fetch(`${base}/api/runs/${run.runId}/consent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ decision: 'approved', note: 'Allow expense submit', continueAfter: true })
+      })
+    ).json();
+    assert.equal(c2.run.status, 'completed');
+    assert.equal(c2.run.ledger.length, 9);
+
+    const replay = await (await fetch(`${base}/api/runs/${run.runId}/replay`, { method: 'POST', body: '{}' })).json();
+    assert.equal(replay.deterministic, true);
+    assert.equal(replay.matchedSteps, 9);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });

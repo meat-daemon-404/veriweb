@@ -1,0 +1,199 @@
+{
+  "project": "veriweb",
+  "track": "ModelScope AI Hackathon 2027 - Track 5.2 (Computer / Browser Use)",
+  "github_repo": "https://github.com/meat-daemon-404/veriweb",
+  "live_pages_url": "https://meat-daemon-404.github.io/veriweb/",
+  "live_manifest_url": "https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json",
+  "generated_at": "2026-12-30T12:54:24.085607+00:00",
+  "mirror_dir": "D:\\explore\\hackathons\\open-agentic-web\\outputs\\modelscope_mirror",
+  "file_count": 37,
+  "total_bytes": 2801294,
+  "required_files_verified": true,
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 572,
+      "sha256": "1916ed1b1c4181cbab7e379fc3eba79e566eae4ea9f0b12d3bf371932a9b9f62"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 914,
+      "sha256": "23cd996ec57b3c40d082d53e99b282ed9edf9b86812b1c3fbf031efe033badd5"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 127,
+      "sha256": "858a23bad5255d32200fffa37888b43c781e9c0fcf51a79cd18cb4131768cc21"
+    },
+    {
+      "path": "demo/veriweb-demo.mp4",
+      "bytes": 2428333,
+      "sha256": "7304c5d78b979dd8c8f2f53986a9e8d5d7659438a1026e3ec2331d5fb5a1a7aa"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 24902,
+      "sha256": "28dab306d0f7e6be4b3fd95734319b05dfc138809afcbc220caf147e57a07592"
+    },
+    {
+      "path": "docs/architecture.svg",
+      "bytes": 8576,
+      "sha256": "6f5538beade545c110a871f886e6b4e2d28f067587bcba18797dc69de5d974d6"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1077,
+      "sha256": "3aa36c7e6c4ff5ab77a67f01a48b9486f2c5b89cb4f2ea04131c251a863de7ec"
+    },
+    {
+      "path": "MODELSCOPE_SUBMISSION.md",
+      "bytes": 6591,
+      "sha256": "ef28b8b3d550993f1bb758e48ab68a743a6c1da59f7f4df9fed73bc36cd30890"
+    },
+    {
+      "path": "package.json",
+      "bytes": 769,
+      "sha256": "6b065a211cced116aa5a74f155926679a872490af16efb9948c8235d7122fa5d"
+    },
+    {
+      "path": "public/app.js",
+      "bytes": 33666,
+      "sha256": "7582410e325613658ac80ffb9dd80550f8b759aecc745b547c93bddf3c684a25"
+    },
+    {
+      "path": "public/bench-chart.svg",
+      "bytes": 11605,
+      "sha256": "7a522b444e947fade2892570a91732da5c6e2c6d440347ca62bca9dd4ac2e338"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 15833,
+      "sha256": "4716443dfee95c151938cd2e51e48e47017e87efb82dc14b3f839d1a53bfcef5"
+    },
+    {
+      "path": "public/styles.css",
+      "bytes": 21858,
+      "sha256": "c68914cb26f3deafe2210c85ff7decc8f69f4e387b73dd7f34338764975e2ca1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9423,
+      "sha256": "dc6a12b7924dbeb71eca9d13bda7ff55ab2a766c7bddc3106a024858a3c18071"
+    },
+    {
+      "path": "scripts/build_pages.mjs",
+      "bytes": 24049,
+      "sha256": "301e3a6415463407e5a491620499177b54057adf5288000de24ccd86bf665234"
+    },
+    {
+      "path": "scripts/prepare_modelscope_mirror.py",
+      "bytes": 4148,
+      "sha256": "3f9e5f9b0c411f5463b49ed1ba13f11e632126aca9b9a408ff61ae3dee3b0887"
+    },
+    {
+      "path": "scripts/record_demo.py",
+      "bytes": 5302,
+      "sha256": "fc831c6c25907eb284572aab4ac8ef5dfad995fbde258d13d79c4604890e913f"
+    },
+    {
+      "path": "src/bench/benchmark.js",
+      "bytes": 15496,
+      "sha256": "a8941ea89ad35c58511fd0a637960ad35e751511826df4fdf68671e1422abd5c"
+    },
+    {
+      "path": "src/bench/render_chart.js",
+      "bytes": 3716,
+      "sha256": "9cb9a5488d5afbd8d943045583b3edc432b99b7872e561200d506bf3072515dc"
+    },
+    {
+      "path": "src/runtime/crypto.js",
+      "bytes": 1145,
+      "sha256": "9e765c709f42aa83f4ae7e1b85f1725abbfe6d8609a3aca41e17544e88821287"
+    },
+    {
+      "path": "src/runtime/desktop_adapter.js",
+      "bytes": 10649,
+      "sha256": "147c2fa09ba3036402573bc560866f7790bd06ebc39bd742250e44e3b46dd9c5"
+    },
+    {
+      "path": "src/runtime/engine.js",
+      "bytes": 30321,
+      "sha256": "f1e9741b40bea44911728daeebbe13ea3b40de271baaa90b531a04bf05f66eb9"
+    },
+    {
+      "path": "src/runtime/ledger.js",
+      "bytes": 4030,
+      "sha256": "f7223b5932535807e0e5ea4dd45410c2db7a89d163d75c1e140d0b9da7e74876"
+    },
+    {
+      "path": "src/runtime/live_adapter.js",
+      "bytes": 14762,
+      "sha256": "04e17ff8c1509362c522a84a46c37507be43462efb516c4f04e7a31585a53e08"
+    },
+    {
+      "path": "src/runtime/planner.js",
+      "bytes": 26659,
+      "sha256": "5ea6f21b7996077ece4d710458b24560fdc911131771505b36da14bc1e5ea752"
+    },
+    {
+      "path": "src/runtime/verifier.js",
+      "bytes": 5982,
+      "sha256": "2c2320d558e958c7d532e7df34b42d775658bd4e25df78cf747ccbd171a69a07"
+    },
+    {
+      "path": "src/server.js",
+      "bytes": 12309,
+      "sha256": "da73a0121d9fea187bb6fedc90b87adc975094ebeb7a80e2b2029ca64107c5d9"
+    },
+    {
+      "path": "src/spec/manifest.js",
+      "bytes": 10472,
+      "sha256": "022af4dbe55288645c4baeb91148e1d3064abfd9c0c683978d9678af9165a073"
+    },
+    {
+      "path": "src/spec/sites.js",
+      "bytes": 26271,
+      "sha256": "8e6b6f60a9966fc2788f9564e39f08a70b864b4e57fcc5f21d372b4fb134c7b9"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 11858,
+      "sha256": "b61f0e8c13ae74a81d70d5d4a4ca794f5f37ad5affca5d627f9534d53a7c8fc2"
+    },
+    {
+      "path": "test/api.test.js",
+      "bytes": 3658,
+      "sha256": "41ae67c69b72f988d42a9321363dede0def472c8c0289c568125a2169dbf5881"
+    },
+    {
+      "path": "test/engine.test.js",
+      "bytes": 4059,
+      "sha256": "0a2efe1802cb36056340028c08e525be1166ee8b55f51e302e63cdb3883e2b11"
+    },
+    {
+      "path": "test/hybrid.test.js",
+      "bytes": 7081,
+      "sha256": "1a9c9efc298dddd8603189ea729e80c772aff8ed87da02c07dc0e4296c2a1643"
+    },
+    {
+      "path": "test/ledger.test.js",
+      "bytes": 2274,
+      "sha256": "b56ee5e9f2a7605e12742270a2cd3a6ae299b2964c089fac43402bf9ac48752a"
+    },
+    {
+      "path": "test/live_adapter.test.js",
+      "bytes": 6005,
+      "sha256": "d75d5e87fab3c61b535b9d94818b067fb77c1672766c535236734eb86bfe7315"
+    },
+    {
+      "path": "test/planner.test.js",
+      "bytes": 3856,
+      "sha256": "f4770653caea44010c34f168d449efd727c6f54902cc324cd8f693f5743318e7"
+    },
+    {
+      "path": "test/spec.test.js",
+      "bytes": 2946,
+      "sha256": "70af9638bfc74772f84389beda2c609cc09aa194c7a165c5b1d3b6de8e2c5ac0"
+    }
+  ]
+}

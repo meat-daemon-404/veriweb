@@ -416,6 +416,12 @@ async function main() {
   } catch {
     // Optional if not yet generated
   }
+  try {
+    const rawArch = await fs.readFile(path.join(ROOT, 'docs/architecture.svg'), 'utf8');
+    await writeText('architecture.svg', rawArch);
+  } catch {
+    // Optional if not yet generated
+  }
   await writeText('.nojekyll', '');
 
   // 2. Write OAW root manifest & network artifacts (both .well-known and root convenience copy)
