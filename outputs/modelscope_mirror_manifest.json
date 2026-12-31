@@ -4,10 +4,10 @@
   "github_repo": "https://github.com/meat-daemon-404/veriweb",
   "live_pages_url": "https://meat-daemon-404.github.io/veriweb/",
   "live_manifest_url": "https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json",
-  "generated_at": "2026-12-30T13:26:34.567986+00:00",
+  "generated_at": "2026-12-31T05:07:30.668856+00:00",
   "mirror_dir": "D:\\explore\\hackathons\\open-agentic-web\\outputs\\modelscope_mirror",
-  "file_count": 38,
-  "total_bytes": 2841843,
+  "file_count": 39,
+  "total_bytes": 2844729,
   "required_files_verified": true,
   "files": [
     {
@@ -53,7 +53,7 @@
     {
       "path": "MODELSCOPE_SUBMISSION.md",
       "bytes": 6612,
-      "sha256": "31c2cb67c7d8ed1029562de9f0d27d78dfdefc9765bcb703bbdb2ce5e9fcf4a2"
+      "sha256": "8f07882541de4bf98a17cbeb3fe0f2bad553e088d629f5effcfb6e6c82d0707e"
     },
     {
       "path": "package.json",
@@ -94,6 +94,11 @@
       "path": "scripts/prepare_modelscope_mirror.py",
       "bytes": 4178,
       "sha256": "76b1c8c90f2f4a51340e4686e0ce1439d9eeb7bde94c42a68e48c97261bac4c4"
+    },
+    {
+      "path": "scripts/push_modelscope_mirror.ps1",
+      "bytes": 2886,
+      "sha256": "bc4a7dbf90cb4ee9c43c1f69b47589342c2fbdf903b6378a6d3fc8f5883a5781"
     },
     {
       "path": "scripts/record_demo.py",

@@ -1,4 +1,4 @@
-# VeriWeb v2.0 — ModelScope AI Hackathon 2027 & Track 5.2 Submission Pack
+# VeriWeb v2.1 — ModelScope AI Hackathon 2027 & Track 5.2 Submission Pack
 
 - **赛道课题 / Track**: `5.2 高速高精度桌面与浏览器混合执行引擎（Computer / Browser Use）`
 - **参赛账号 / Account**: `sunzihang39`（已报名）
@@ -11,11 +11,11 @@
 
 ## 一、 赛道定位与核心架构创新 / Track Positioning & Architecture
 
-![VeriWeb v2.0 Architecture](docs/architecture.svg)
+![VeriWeb v2.1 Architecture](docs/architecture.svg)
 
-VeriWeb v2.0 targets the core engineering bottleneck of **Hybrid Computer & Browser Use Agents**: today's browser/desktop agents operate as non-deterministic black boxes that fail to recover mid-flight, lack unified cross-surface consent boundaries, and cannot prove what DOM or Desktop UIA element actually grounded each mutation.
+VeriWeb v2.1 targets the core engineering bottleneck of **Hybrid Computer & Browser Use Agents**: today's browser/desktop agents operate as non-deterministic black boxes that fail to recover mid-flight, lack unified cross-surface consent boundaries, and cannot prove what DOM or Desktop UIA element actually grounded each mutation.
 
-VeriWeb v2.0 delivers four production innovations in **zero external npm dependencies** (pure Node.js 24 ESM):
+VeriWeb v2.1 delivers four production innovations in **zero external npm dependencies** (pure Node.js 24 ESM):
 
 1. **Unified Hybrid Surface Contract (`HybridActionAdapter`, `src/runtime/desktop_adapter.js`)**:
    - Bridges `browser_dom` (WebMCP / OAW-MVP/0.2 micro-sites + SSRF-guarded Live-URL discovery) and `desktop_uia` (Spreadsheet Invoice Viewer, File Explorer, Notepad Draft, OS Clipboard, plus a read-only PowerShell `UIAutomationClient` dry-run probe builder) under one typed schema.
@@ -30,7 +30,7 @@ VeriWeb v2.0 delivers four production innovations in **zero external npm depende
 
 ## 二、 量化评测对比表 / Quantitative Benchmark Scorecard
 
-![VeriWeb v2.0 Hybrid Benchmark](public/bench-chart.svg)
+![VeriWeb v2.1 Hybrid Benchmark](public/bench-chart.svg)
 
 Run `npm run bench` (20-task `VeriWeb-OAW-Hybrid-Bench/2.2` suite covering procurement, travel, budget breach + fork recovery, SKU-swap retry, read-only audits, NL parsing, SSRF metadata/RFC1918 blocking, dual-surface Browser+Desktop reconciliation, and 8 chaos/fault-injection tasks):
 
@@ -48,7 +48,7 @@ Run `npm run bench` (20-task `VeriWeb-OAW-Hybrid-Bench/2.2` suite covering procu
 
 ## 三、 方案差异矩阵 / Comparison vs. Browser-Only & Desktop-Only Engines
 
-| Capability | Browser-Only Agents | Desktop-Only UIA Agents | **VeriWeb v2.0 (Hybrid)** |
+| Capability | Browser-Only Agents | Desktop-Only UIA Agents | **VeriWeb v2.1 (Hybrid)** |
 | :--- | :--- | :--- | :--- |
 | **WebMCP / OAW Manifest Discovery** | Partial / none | None | **Native `oaw-mvp/0.2` + Live Validator** |
 | **Cross-App Browser ↔ Desktop Flows** | Blocked at OS boundary | Brittle vision/OCR on web | **Unified `browser_dom` + `desktop_uia` DAG** |
