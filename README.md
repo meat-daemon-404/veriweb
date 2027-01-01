@@ -26,8 +26,8 @@ Open `http://127.0.0.1:4173` in your browser.
 
 ### 2. Run Automated Tests & Evaluation Benchmark
 ```bash
-npm test    # 20 automated tests (spec, ledger, planner, engine, live SSRF adapter, hybrid desktop UIA, HTTP API)
-npm run bench  # 20-task Hybrid Browser + Desktop + Chaos evaluation suite (SR, efficiency, consent, P50/P95/P99 latency, determinism)
+npm test    # 21 automated tests (spec, ledger, planner, engine, live SSRF adapter, hybrid desktop UIA, audit certificates, HTTP API)
+npm run bench  # 25-task Hybrid Browser + Desktop + Chaos evaluation suite (SR, efficiency, consent, P50/P95/P99 latency, determinism)
 ```
 
 ### 3. 1-Click 30-Second Guided Judge Demo & Live URL OAW Audit
@@ -95,6 +95,7 @@ npm run bench
 | `GET /api/runs/:id/verify` | Verify SHA-256 hash chain & post-condition assertions |
 | `POST /api/runs/:id/replay` | Re-execute trace from genesis & verify bit-exact determinism |
 | `GET /api/runs/:id/export` / `POST /api/runs/import` | Portable `.veriweb.json` verifiable replay bundle |
+| `GET /api/runs/:id/certificate` | Self-contained zero-CDN `.audit.html` & `.audit.json` verifiable certificate |
 | `POST /api/live/audit` / `POST /api/live/probe` | Real HTTP Live-URL OAW discovery & SSRF-guarded verifiable audit run |
 | `POST /api/manifest/validate` | Validate any external OAW `agent-manifest.json` or `.network.json` |
 | `POST /api/benchmark` | Run the 6-task evaluation suite via HTTP |

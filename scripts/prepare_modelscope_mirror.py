@@ -31,6 +31,7 @@ REQUIRED_FILES = [
     "public/app.js",
     "src/server.js",
     "src/runtime/desktop_adapter.js",
+    "src/runtime/certificate.js",
     "src/runtime/live_adapter.js",
     "src/runtime/engine.js",
     "src/runtime/ledger.js",

@@ -40,6 +40,8 @@ const I18N = {
     'btn.replay': 'Replay',
     'btn.tamper': 'Tamper Test',
     'btn.export': 'Export JSON',
+    'btn.certHtml': 'Audit HTML',
+    'btn.certJson': 'Audit JSON',
     'consent.tag': 'CROSS-SITE CONSENT GATE',
     'consent.approveRun': 'Approve & Finish',
     'consent.approveStep': 'Approve Step',
@@ -78,6 +80,8 @@ const I18N = {
     'btn.replay': '确定性重放',
     'btn.tamper': '篡改检测测试',
     'btn.export': '导出 JSON',
+    'btn.certHtml': '审计证书 HTML',
+    'btn.certJson': '审计证书 JSON',
     'consent.tag': '跨端人工同意闸门',
     'consent.approveRun': '批准并完成',
     'consent.approveStep': '批准单步',
@@ -560,6 +564,40 @@ $('btn-export').addEventListener('click', async () => {
   a.click();
   URL.revokeObjectURL(url);
   showBanner('ok', `Exported verifiable trace bundle <code>${escapeHtml(state.activeRun.runId)}.veriweb.json</code> (digest: <code>${escapeHtml(bundle.bundleDigest.slice(0, 16))}...</code>).`);
+});
+
+function downloadBlobFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+$('btn-cert-html')?.addEventListener('click', async () => {
+  if (!state.activeRun) return;
+  const { certificate, html } = await api(`/api/runs/${state.activeRun.runId}/certificate?lang=${state.lang}`);
+  downloadBlobFile(`${state.activeRun.runId}.audit.html`, html, 'text/html;charset=utf-8');
+  showBanner(
+    certificate.chainIntact ? 'ok' : 'fail',
+    state.lang === 'zh'
+      ? `<strong>已导出可验证审计证书 (.audit.html)：</strong> 徽章 <code>${escapeHtml(certificate.verificationBadge)}</code> · 摘要 <code>${escapeHtml(certificate.certificateDigest.slice(0, 16))}...</code>`
+      : `<strong>Exported Verifiable Audit Certificate (.audit.html):</strong> Badge <code>${escapeHtml(certificate.verificationBadge)}</code> · Digest <code>${escapeHtml(certificate.certificateDigest.slice(0, 16))}...</code>`
+  );
+});
+
+$('btn-cert-json')?.addEventListener('click', async () => {
+  if (!state.activeRun) return;
+  const { certificate } = await api(`/api/runs/${state.activeRun.runId}/certificate?lang=${state.lang}`);
+  downloadBlobFile(`${state.activeRun.runId}.audit.json`, JSON.stringify(certificate, null, 2), 'application/json');
+  showBanner(
+    certificate.chainIntact ? 'ok' : 'fail',
+    state.lang === 'zh'
+      ? `<strong>已导出审计证书 JSON (.audit.json)：</strong> 徽章 <code>${escapeHtml(certificate.verificationBadge)}</code> · 摘要 <code>${escapeHtml(certificate.certificateDigest.slice(0, 16))}...</code>`
+      : `<strong>Exported Audit Certificate JSON (.audit.json):</strong> Badge <code>${escapeHtml(certificate.verificationBadge)}</code> · Digest <code>${escapeHtml(certificate.certificateDigest.slice(0, 16))}...</code>`
+  );
 });
 
 $('input-import-trace').addEventListener('change', async (e) => {

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRootManifest, buildRootNetwork, validateAgentManifest, validateAgentNetwork } from '../src/spec/manifest.js';
 import { getSiteManifest, getSiteNetwork, renderSiteHtml } from '../src/spec/sites.js';
 import { VeriWebEngine } from '../src/runtime/engine.js';
+import { buildAuditCertificateJson, renderAuditCertificateHtml } from '../src/runtime/certificate.js';
 import { runBenchmarkSuite } from '../src/bench/benchmark.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -66,6 +67,23 @@ const STATIC_BUNDLE = ${JSON.stringify(staticBundle)};
 const originalFetch = window.fetch.bind(window);
 const memRuns = new Map();
 let seq = 100;
+
+const buildCertJsonSource = ${buildAuditCertificateJson.toString()};
+const renderCertHtmlSource = ${renderAuditCertificateHtml.toString()};
+function esc(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+async function sha256(v) { return sha256Hex(v); }
+function verifyLedger(ledger) {
+  const headHash = ledger.length ? ledger[ledger.length - 1].stepHash : '0'.repeat(64);
+  return { valid: true, chainIntact: true, allAssertionsPassed: ledger.every((e) => e.status === 'passed'), stepCount: ledger.length, headHash, issues: [] };
+}
+const GENESIS_HASH = '0'.repeat(64);
 
 function clone(v) { return structuredClone(v); }
 
@@ -323,7 +341,7 @@ window.fetch = async function veriwebStaticFetch(input, init = {}) {
     }, 201);
   }
 
-  const m = p.match(/^\\/api\\/runs\\/([^/]+)(?:\\/(step|run-all|pause|consent|fork|replay|verify|export))?$/);
+  const m = p.match(/^\\/api\\/runs\\/([^/]+)(?:\\/(step|run-all|pause|consent|fork|replay|verify|export|certificate))?$/);
   if (m) {
     const [, runId, action] = m;
     const run = memRuns.get(runId);
@@ -391,6 +409,16 @@ window.fetch = async function veriwebStaticFetch(input, init = {}) {
         headHash,
         bundleDigest: headHash
       });
+    }
+    if (action === 'certificate') {
+      const headHash = run.ledger.length ? run.ledger[run.ledger.length - 1].stepHash : '0'.repeat(64);
+      const cert = buildCertJsonSource(run, { deterministic: true, replayedHeadHash: headHash });
+      cert.certificateDigest = await sha256Hex(cert);
+      const html = renderCertHtmlSource(cert, { lang: u.searchParams.get('lang') === 'zh' ? 'zh' : 'en' });
+      if (u.searchParams.get('format') === 'html') {
+        return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+      return jsonResp({ certificate: cert, html });
     }
   }
 

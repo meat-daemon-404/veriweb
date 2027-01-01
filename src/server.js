@@ -216,7 +216,7 @@ export function createVeriWebServer(options = {}) {
         return sendJson(res, 201, imported);
       }
 
-      const runRoute = pathname.match(/^\/api\/runs\/([^/]+)(?:\/(step|run-all|pause|consent|fork|replay|verify|export))?$/);
+      const runRoute = pathname.match(/^\/api\/runs\/([^/]+)(?:\/(step|run-all|pause|consent|fork|replay|verify|export|certificate))?$/);
       if (runRoute) {
         const [, runId, action] = runRoute;
 
@@ -276,6 +276,16 @@ export function createVeriWebServer(options = {}) {
         if (action === 'export' && req.method === 'GET') {
           const bundle = engine.exportBundle(runId);
           return sendJson(res, 200, bundle);
+        }
+
+        if (action === 'certificate' && req.method === 'GET') {
+          const format = url.searchParams.get('format') || 'json';
+          const lang = url.searchParams.get('lang') === 'zh' ? 'zh' : 'en';
+          const { certificate, html } = engine.exportCertificate(runId, { lang });
+          if (format === 'html') {
+            return sendHtml(res, 200, html);
+          }
+          return sendJson(res, 200, { certificate, html });
         }
       }
 

@@ -1,4 +1,4 @@
-# VeriWeb v2.1 — ModelScope AI Hackathon 2027 & Track 5.2 Submission Pack
+# VeriWeb v2.2 — ModelScope AI Hackathon 2027 & Track 5.2 Submission Pack
 
 - **赛道课题 / Track**: `5.2 高速高精度桌面与浏览器混合执行引擎（Computer / Browser Use）`
 - **参赛账号 / Account**: `sunzihang39`（已报名）
@@ -11,18 +11,18 @@
 
 ## 一、 赛道定位与核心架构创新 / Track Positioning & Architecture
 
-![VeriWeb v2.1 Architecture](docs/architecture.svg)
+![VeriWeb v2.2 Architecture](docs/architecture.svg)
 
-VeriWeb v2.1 targets the core engineering bottleneck of **Hybrid Computer & Browser Use Agents**: today's browser/desktop agents operate as non-deterministic black boxes that fail to recover mid-flight, lack unified cross-surface consent boundaries, and cannot prove what DOM or Desktop UIA element actually grounded each mutation.
+VeriWeb v2.2 targets the core engineering bottleneck of **Hybrid Computer & Browser Use Agents**: today's browser/desktop agents operate as non-deterministic black boxes that fail to recover mid-flight, lack unified cross-surface consent boundaries, and cannot prove what DOM or Desktop UIA element actually grounded each mutation.
 
-VeriWeb v2.1 delivers four production innovations in **zero external npm dependencies** (pure Node.js 24 ESM):
+VeriWeb v2.2 delivers four production innovations in **zero external npm dependencies** (pure Node.js 24 ESM):
 
 1. **Unified Hybrid Surface Contract (`HybridActionAdapter`, `src/runtime/desktop_adapter.js`)**:
    - Bridges `browser_dom` (WebMCP / OAW-MVP/0.2 micro-sites + SSRF-guarded Live-URL discovery) and `desktop_uia` (Spreadsheet Invoice Viewer, File Explorer, Notepad Draft, OS Clipboard, plus a read-only PowerShell `UIAutomationClient` dry-run probe builder) under one typed schema.
 2. **Unified Cross-Surface Human Consent Gate (`src/runtime/engine.js`)**:
    - High-impact browser mutations (`commit_checkout`, `confirm_itinerary`) AND desktop mutations (`write_file`, `clipboard_paste`, `submit_form`) pause cleanly at the same interactive Consent Gate with full state previews. Denials abort with zero side effects and are permanently logged.
-3. **Canonical SHA-256 Hash-Chained Step Ledger + Time-Travel Forking (`src/runtime/ledger.js`)**:
-   - Every step seals `stepHash = SHA256(prevHash + preStateHash + postStateHash + domSnapshotHash + verifications + consent)`. Supports instant **1-byte tamper detection**, **Time-Travel Forking** (recovering from policy violations via budget overrides or SKU parameter patches), and **100% bit-exact `.veriweb.json` replay**.
+3. **Canonical SHA-256 Hash-Chained Step Ledger + Verifiable Audit Certificates (`src/runtime/ledger.js`, `src/runtime/certificate.js`)**:
+   - Every step seals `stepHash = SHA256(prevHash + preStateHash + postStateHash + domSnapshotHash + verifications + consent)`. Supports instant **1-byte tamper detection**, **Time-Travel Forking**, **100% bit-exact `.veriweb.json` replay**, and **self-contained zero-CDN `.audit.html` + `.audit.json` Verifiable Audit Certificates** with live browser WebCrypto re-verification (`GET /api/runs/:id/certificate`).
 4. **ModelScope Qwen API-Inference + Tool-Whitelist Firewall (`src/runtime/planner.js`)**:
    - Ships an offline zero-config deterministic planner (6 scenarios + NL parser) for instant 30-second reproduction, plus native `MODELSCOPE_API_KEY` (`https://api-inference.modelscope.cn/v1`, `Qwen/Qwen2.5-72B-Instruct` / `Qwen3-235B-A22B`) integration guarded by strict manifest tool-whitelist validation and automatic fallback.
 
@@ -30,30 +30,30 @@ VeriWeb v2.1 delivers four production innovations in **zero external npm depende
 
 ## 二、 量化评测对比表 / Quantitative Benchmark Scorecard
 
-![VeriWeb v2.1 Hybrid Benchmark](public/bench-chart.svg)
+![VeriWeb v2.2 Hybrid Benchmark](public/bench-chart.svg)
 
-Run `npm run bench` (20-task `VeriWeb-OAW-Hybrid-Bench/2.2` suite covering procurement, travel, budget breach + fork recovery, SKU-swap retry, read-only audits, NL parsing, SSRF metadata/RFC1918 blocking, dual-surface Browser+Desktop reconciliation, and 8 chaos/fault-injection tasks):
+Run `npm run bench` (25-task `VeriWeb-OAW-Hybrid-Bench/2.3` suite covering procurement, travel, budget breach + fork recovery, multi-hop fork lineage, federated discovery, large DOM canonical digests, concurrent session isolation, corrupted bundle rejection, and 8 chaos/fault-injection tasks):
 
-| Evaluation Metric | Baseline Unverified Agent | VeriWeb v2.1 (Measured) |
+| Evaluation Metric | Baseline Unverified Agent | VeriWeb v2.2 (Measured) |
 | :--- | :--- | :--- |
-| **Task Success Rate (SR)** | ~60–75% (no retry/fork) | **100.0% (20/20 PASS)** |
+| **Task Success Rate (SR)** | ~60–75% (no retry/fork) | **100.0% (25/25 PASS)** |
 | **Action Path Efficiency** | Variable (retries/loops) | **100.0%** (Optimal = Executed) |
 | **Consent Gate Compliance** | 0% (un-gated commits) | **100.0%** (Browser + Desktop gated) |
-| **Bit-Exact Replay Determinism** | 0% (non-reproducible) | **100.0%** (All 20 traces SHA-256 exact) |
+| **Bit-Exact Replay Determinism** | 0% (non-reproducible) | **100.0%** (All 25 traces SHA-256 exact) |
 | **OAW Spec Conformance (`oaw-mvp/0.2`)** | N/A | **100 / 100** (Root + 3 federated sites) |
-| **Step Execution Latency (P50 / P95 / P99)** | ~500–2000ms | **0.05ms / 1ms / 1ms** (local runtime) |
-| **Automated Regression Tests (`npm test`)** | — | **20/20 PASS** |
+| **Step Execution Latency (P50 / P95 / P99)** | ~500–2000ms | **0.05ms / 0.05ms / 1ms** (local runtime) |
+| **Automated Regression Tests (`npm test`)** | — | **21/21 PASS** |
 
 ---
 
 ## 三、 方案差异矩阵 / Comparison vs. Browser-Only & Desktop-Only Engines
 
-| Capability | Browser-Only Agents | Desktop-Only UIA Agents | **VeriWeb v2.1 (Hybrid)** |
+| Capability | Browser-Only Agents | Desktop-Only UIA Agents | **VeriWeb v2.2 (Hybrid)** |
 | :--- | :--- | :--- | :--- |
 | **WebMCP / OAW Manifest Discovery** | Partial / none | None | **Native `oaw-mvp/0.2` + Live Validator** |
 | **Cross-App Browser ↔ Desktop Flows** | Blocked at OS boundary | Brittle vision/OCR on web | **Unified `browser_dom` + `desktop_uia` DAG** |
 | **Human Consent Boundary** | Ad-hoc prompt | None / risky clicks | **Deterministic Consent Gate (Web + Disk)** |
-| **Cryptographic Audit & Replay** | Raw text logs | Screenshots only | **SHA-256 Hash Chain + `.veriweb.json` Replay** |
+| **Cryptographic Audit & Replay** | Raw text logs | Screenshots only | **SHA-256 Chain + `.audit.html` Certificate** |
 | **Failure Recovery** | Restart from Step 0 | Restart from Step 0 | **Time-Travel Fork @ any Step with Overrides** |
 | **Setup & External Dependencies** | Heavy Python + Playwright | Heavy OS drivers | **0 npm dependencies · Node.js >= 20 only** |
 
@@ -77,7 +77,7 @@ cd veriweb
 # 2. Run all automated unit, security, hybrid, and E2E API tests
 npm test
 
-# 3. Run the 20-task Hybrid Browser + Desktop + Chaos benchmark suite
+# 3. Run the 25-task Hybrid Browser + Desktop + Chaos benchmark suite
 npm run bench
 
 # 4. Launch the VeriWeb runtime + Linear-styled Workbench UI (http://127.0.0.1:4173)

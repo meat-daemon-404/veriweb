@@ -116,7 +116,7 @@
 <body>
   <header class="deck-bar">
     <div class="deck-brand">
-      <span>VeriWeb v2.1</span>
+      <span>VeriWeb v2.2</span>
       <span class="pill pill-accent">ModelScope Track 5.2 + Devpost OAW</span>
       <span id="slide-counter" class="pill">1 / 8</span>
     </div>
@@ -156,7 +156,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span>VeriWeb v2.1 · OAW-MVP/0.2</span><span>Keys: &larr; / &rarr; / Space · Home / End</span></div>
+      <div class="slide-foot"><span>VeriWeb v2.2 · OAW-MVP/0.2 · Verifiable Audit Certificates</span><span>Keys: &larr; / &rarr; / Space · Home / End</span></div>
     </section>
 
     <!-- SLIDE 2: ARCHITECTURE -->
@@ -182,8 +182,8 @@
             <p>Unifies WebMCP <code>browser_dom</code> micro-sites + SSRF-safe Live URL discovery with <code>desktop_uia</code> (Spreadsheet, Explorer, Notepad, OS Clipboard).</p>
           </div>
           <div class="card">
-            <h3>2. SHA-256 Hash-Chained Ledger</h3>
-            <p>Canonical JSON binds <code>prevHash</code>, <code>preStateHash</code>, <code>postStateHash</code>, <code>domSnapshotHash</code>, assertions, and consent. Catches 1-byte tampering instantly.</p>
+            <h3>2. SHA-256 Ledger &amp; Audit Certificates</h3>
+            <p>Canonical JSON binds <code>prevHash</code>, state/DOM hashes, assertions, and consent. Exports self-contained zero-CDN <code>.audit.html</code> &amp; <code>.audit.json</code> certificates.</p>
           </div>
           <div class="card">
             <h3>3. Cross-Surface Human Consent Gate</h3>
@@ -198,22 +198,22 @@
       <div class="slide-foot"><span>Zero external npm dependencies · Node.js &gt;= 20</span><span>Slide 3 / 8</span></div>
     </section>
 
-    <!-- SLIDE 4: 20-TASK CHAOS BENCHMARK -->
+    <!-- SLIDE 4: 25-TASK CHAOS BENCHMARK -->
     <section class="slide" data-slide="4">
       <div>
-        <div class="eyebrow">04 / 08 · Quantitative Evaluation · 20 项混沌与混合基准</div>
-        <h2>20 / 20 Benchmark Pass Rate + Chaos Fault Injection</h2>
+        <div class="eyebrow">04 / 08 · Quantitative Evaluation · 25 项混合与混沌基准</div>
+        <h2>25 / 25 Benchmark Pass Rate + Chaos &amp; Recovery Suite</h2>
         <div class="grid-4" style="margin-bottom:14px;">
-          <div class="card"><div class="kpi-num">20/20</div><div class="kpi-lbl">Tasks Passed (100%)</div></div>
+          <div class="card"><div class="kpi-num">25/25</div><div class="kpi-lbl">Tasks Passed (100%)</div></div>
           <div class="card"><div class="kpi-num">100%</div><div class="kpi-lbl">Consent Gate Compliance</div></div>
           <div class="card"><div class="kpi-num">100%</div><div class="kpi-lbl">SHA-256 Replay Match</div></div>
-          <div class="card"><div class="kpi-num">0.05/1ms</div><div class="kpi-lbl">Step P50 / P95 Latency</div></div>
+          <div class="card"><div class="kpi-num">0.05/1ms</div><div class="kpi-lbl">Step P50 / P99 Latency</div></div>
         </div>
         <div class="img-frame">
-          <img src="./bench-chart.svg" alt="VeriWeb 20-Task Hybrid Benchmark Chart" style="max-height:330px;" />
+          <img src="./bench-chart.svg" alt="VeriWeb 25-Task Hybrid Benchmark Chart" style="max-height:330px;" />
         </div>
       </div>
-      <div class="slide-foot"><span>VeriWeb-OAW-Hybrid-Bench/2.2 · npm run bench</span><span>Slide 4 / 8</span></div>
+      <div class="slide-foot"><span>VeriWeb-OAW-Hybrid-Bench/2.3 · npm run bench</span><span>Slide 4 / 8</span></div>
     </section>
 
     <!-- SLIDE 5: COMPARISON MATRIX -->
@@ -229,7 +229,7 @@
             <tr><td>Open Agentic Web Spec</td><td>Partial / ad-hoc</td><td>None</td><td><strong>OAW-MVP/0.2 (100/100 Validator)</strong></td></tr>
             <tr><td>Browser &harr; Desktop Flows</td><td>Stops at OS file dialog</td><td>Brittle OCR on web</td><td><strong>Unified WebMCP + UIA DAG</strong></td></tr>
             <tr><td>High-Risk Consent Gate</td><td>Unstructured prompt</td><td>Unchecked clicks</td><td><strong>Deterministic Gate (Web + Disk)</strong></td></tr>
-            <tr><td>Audit &amp; Tamper Detection</td><td>Plain text logs</td><td>PNG screenshots</td><td><strong>Canonical SHA-256 Step Chain</strong></td></tr>
+            <tr><td>Audit &amp; Tamper Detection</td><td>Plain text logs</td><td>PNG screenshots</td><td><strong>SHA-256 Chain + .audit.html Cert</strong></td></tr>
             <tr><td>Failure Recovery</td><td>Re-run from step 0</td><td>Re-run from step 0</td><td><strong>Time-Travel Fork @ Any Step</strong></td></tr>
             <tr><td>LLM Integration</td><td>Vendor-locked SDK</td><td>Heavy driver stack</td><td><strong>Offline 0-Config + ModelScope Qwen</strong></td></tr>
           </tbody>
@@ -269,8 +269,8 @@
         <pre>git clone https://github.com/meat-daemon-404/veriweb.git
 cd veriweb
 
-npm test    # Automated unit, SSRF, ledger, hybrid UIA &amp; API tests (100% PASS)
-npm run bench  # 20-task Hybrid Browser + Desktop + Chaos benchmark (100% PASS)
+npm test    # Automated unit, SSRF, ledger, hybrid UIA, cert &amp; API tests (100% PASS)
+npm run bench  # 25-task Hybrid Browser + Desktop + Chaos benchmark (100% PASS)
 npm start   # Linear Workbench UI at http://127.0.0.1:4173 (with ZH/EN toggle)
 
 # Optional ModelScope Qwen API-Inference:

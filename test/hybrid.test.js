@@ -79,10 +79,10 @@ test('Hybrid Browser + Desktop workflow enforces dual Consent Gates, blocks deni
   assert.equal(engine.replayRun(deniedRun.runId).deterministic, true);
 });
 
-test('20-task Hybrid Browser + Desktop & Chaos evaluation benchmark suite passes 20/20 at 100% with P50/P95/P99 latency metrics', async () => {
+test('25-task Hybrid Browser + Desktop & Chaos evaluation benchmark suite passes 25/25 at 100% with P50/P95/P99 latency metrics', async () => {
   const report = await runBenchmarkSuite();
-  assert.equal(report.tasks.length, 20);
-  assert.equal(report.summary.tasksPassed, '20/20');
+  assert.equal(report.tasks.length, 25);
+  assert.equal(report.summary.tasksPassed, '25/25');
   assert.equal(report.summary.taskSuccessRate, 100);
   assert.equal(report.summary.consentComplianceRate, 100);
   assert.equal(report.summary.replayDeterminismRate, 100);
@@ -91,6 +91,42 @@ test('20-task Hybrid Browser + Desktop & Chaos evaluation benchmark suite passes
   assert.ok(typeof report.summary.stepLatencyP99Ms === 'number');
   assert.ok(report.summary.stepLatencyP99Ms >= report.summary.stepLatencyP95Ms);
   assert.ok(report.summary.stepLatencyP95Ms >= report.summary.stepLatencyP50Ms);
+});
+
+test('Verifiable Audit Certificate API exports zero-CDN .audit.html and .audit.json and flags tampered ledgers', async () => {
+  const { createVeriWebServer } = await import('../src/server.js');
+  const { server, engine } = createVeriWebServer({ seedDemo: false });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+
+  try {
+    const run = await engine.createRun({ scenarioId: 'cross-site-procurement' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Cert API test', continueAfter: true });
+
+    const certJsonRes = await fetch(`${base}/api/runs/${run.runId}/certificate?lang=zh`);
+    assert.equal(certJsonRes.status, 200);
+    const { certificate, html } = await certJsonRes.json();
+    assert.equal(certificate.format, 'veriweb-audit-certificate/1.0');
+    assert.equal(certificate.verificationBadge, 'VERIFIED_BIT_EXACT');
+    assert.equal(certificate.consentEvents.length, 1);
+    assert.equal(certificate.consentEvents[0].note, 'Cert API test');
+    assert.ok(html.includes('VeriWeb Audit Certificate'));
+    assert.ok(!html.includes('https://cdn.'));
+
+    const certHtmlRes = await fetch(`${base}/api/runs/${run.runId}/certificate?format=html&lang=zh`);
+    assert.equal(certHtmlRes.status, 200);
+    assert.ok((await certHtmlRes.text()).includes('VeriWeb 可验证审计证书'));
+
+    // Tamper 1 field in-memory and verify certificate flips to TAMPER_DETECTED
+    run.ledger[0].params = { _tampered: true };
+    const tamperedCert = engine.exportCertificate(run.runId);
+    assert.equal(tamperedCert.certificate.chainIntact, false);
+    assert.equal(tamperedCert.certificate.verificationBadge, 'TAMPER_DETECTED');
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });
 
 test('Hybrid travel + desktop expense sync scenario executes end-to-end across HTTP API with dual gates and deterministic replay', async () => {

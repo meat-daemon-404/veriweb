@@ -1,7 +1,7 @@
 import { makeId, sha256, GENESIS_HASH } from './crypto.js';
 import { appendLedgerEntry, verifyLedger } from './ledger.js';
 import { verifyStepExecution } from './verifier.js';
-import { generatePlan, SCENARIOS } from './planner.js';
+import { generatePlan, SCENARIOS, MODELSCOPE_PRESET } from './planner.js';
 import { createInitialSandboxState, executeSiteAction } from '../spec/sites.js';
 import { probeLiveUrl } from './live_adapter.js';
 import {
@@ -9,7 +9,7 @@ import {
   executeHybridAction,
   HYBRID_ADAPTER_CONTRACT
 } from './desktop_adapter.js';
-import { MODELSCOPE_PRESET } from './planner.js';
+import { buildAuditCertificateJson, renderAuditCertificateHtml } from './certificate.js';
 
 /**
  * Execute a read-only verifiable inspection step against an immutable captured
@@ -666,6 +666,18 @@ export class VeriWebEngine {
 
     this.runs.set(newRunId, forkedRun);
     return forkedRun;
+  }
+
+  /**
+   * Export a self-contained Verifiable Audit Certificate (.audit.json + .audit.html)
+   * including secondary deterministic replay verification.
+   */
+  exportCertificate(runId, { lang = 'en' } = {}) {
+    const run = this.getRun(runId);
+    const replayResult = this.replayRun(runId);
+    const certificate = buildAuditCertificateJson(run, replayResult);
+    const html = renderAuditCertificateHtml(certificate, { lang });
+    return { certificate, html };
   }
 
   /**

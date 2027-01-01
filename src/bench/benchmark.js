@@ -1,10 +1,11 @@
 import { VeriWebEngine } from '../runtime/engine.js';
 import { verifyLedger } from '../runtime/ledger.js';
+import { sha256 } from '../runtime/crypto.js';
 import { generatePlan } from '../runtime/planner.js';
 import { checkUrlSafety } from '../runtime/live_adapter.js';
 import { executeDesktopAction, createInitialDesktopState } from '../runtime/desktop_adapter.js';
-import { buildRootManifest, validateAgentManifest } from '../spec/manifest.js';
-import { getSiteManifest } from '../spec/sites.js';
+import { buildRootManifest, validateAgentManifest, validateAgentNetwork } from '../spec/manifest.js';
+import { getSiteManifest, getSiteNetwork } from '../spec/sites.js';
 
 function percentile(sorted, p) {
   if (!sorted.length) return 0;
@@ -418,6 +419,124 @@ export async function runBenchmarkSuite() {
     });
   }
 
+  // Task 21: Federated Multi-Site Network & Manifest Cross-Discovery
+  {
+    const origin = 'http://localhost:4173';
+    const rootM = buildRootManifest(origin);
+    const netOk = validateAgentNetwork(getSiteNetwork('shopflow', origin)).valid &&
+      validateAgentNetwork(getSiteNetwork('travelhub', origin)).valid &&
+      validateAgentNetwork(getSiteNetwork('compliance', origin)).valid;
+    const run = await engine.createRun({ scenarioId: 'multi-site-price-audit' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    const discoveredAll =
+      rootM.federated_sites.length === 3 &&
+      netOk &&
+      run.state.compliance.verifiedSites.length === 3 &&
+      run.state.compliance.verifiedSites.every((s) => s.trusted);
+    recordRunTask('federated-oaw-discovery', 'Federated 3-Site OAW Discovery & Network Check', run, {
+      success: discoveredAll && run.status === 'completed',
+      optimalSteps: 5,
+      consentEnforced: true
+    });
+  }
+
+  // Task 22: Multi-Level Time-Travel Fork Chain Provenance
+  {
+    const rootRun = await engine.createRun({ scenarioId: 'policy-violation-guard' });
+    engine.runAll(rootRun.runId, { autoApproveConsent: false });
+    const fork1 = engine.forkRun(rootRun.runId, {
+      fromStepIndex: 3,
+      policyOverrides: { equipmentLimit: 300 }
+    });
+    engine.runAll(fork1.runId, { autoApproveConsent: false });
+    const fork1Failed = fork1.status === 'failed';
+    const fork2 = engine.forkRun(fork1.runId, {
+      fromStepIndex: 3,
+      policyOverrides: { equipmentLimit: 500, approvedTier: 'executive' }
+    });
+    engine.runAll(fork2.runId, { autoApproveConsent: false });
+    engine.resolveConsent(fork2.runId, { decision: 'approved', note: 'Multi-hop fork signoff', continueAfter: true });
+    const lineageOk =
+      fork1Failed &&
+      fork1.parentRunId === rootRun.runId &&
+      fork2.parentRunId === fork1.runId &&
+      fork2.status === 'completed' &&
+      fork2.state.shopflow.orders[0]?.total === 420;
+    recordRunTask('multi-level-fork-lineage', 'Multi-Hop Time-Travel Fork Lineage Recovery', fork2, {
+      success: lineageOk,
+      optimalSteps: 5,
+      consentEnforced: true
+    });
+  }
+
+  // Task 23: Large DOM Snapshot Stability & Canonical Digest Consistency
+  {
+    const largeDomA = {
+      nodes: Array.from({ length: 80 }, (_, idx) => ({ idx, tag: 'article', price: 100 + idx })),
+      meta: { viewport: '1440x900', origin: 'https://shopflow.example' }
+    };
+    const largeDomB = {
+      meta: { origin: 'https://shopflow.example', viewport: '1440x900' },
+      nodes: Array.from({ length: 80 }, (_, idx) => ({ price: 100 + idx, tag: 'article', idx }))
+    };
+    const digestMatch = sha256(largeDomA) === sha256(largeDomB);
+    const run = await engine.createRun({ scenarioId: 'cross-site-procurement' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Large DOM digest check', continueAfter: true });
+    const cert = engine.exportCertificate(run.runId);
+    recordRunTask('large-dom-canonical-hash', 'Large DOM Canonical Digest & Certificate Seal', run, {
+      success: digestMatch && cert.certificate.verificationBadge === 'VERIFIED_BIT_EXACT',
+      optimalSteps: 6,
+      consentEnforced: true
+    });
+  }
+
+  // Task 24: Concurrent Multi-Session Ledger Isolation
+  {
+    const runA = await engine.createRun({ scenarioId: 'cross-site-procurement' });
+    const runB = await engine.createRun({ scenarioId: 'hybrid-invoice-reconciliation' });
+    engine.stepRun(runA.runId);
+    engine.stepRun(runB.runId);
+    engine.runAll(runA.runId, { autoApproveConsent: false });
+    engine.runAll(runB.runId, { autoApproveConsent: false });
+    engine.resolveConsent(runA.runId, { decision: 'approved', note: 'Session A', continueAfter: true });
+    engine.resolveConsent(runB.runId, { decision: 'approved', note: 'Session B order', continueAfter: true });
+    engine.resolveConsent(runB.runId, { decision: 'approved', note: 'Session B disk', continueAfter: true });
+    const isolated =
+      runA.status === 'completed' &&
+      runB.status === 'completed' &&
+      runA.state.desktop.exportedFiles.length === 0 &&
+      runB.state.desktop.exportedFiles.length === 1 &&
+      verifyLedger(runA.ledger).headHash !== verifyLedger(runB.ledger).headHash;
+    recordRunTask('concurrent-session-isolation', 'Concurrent Multi-Session Ledger & State Isolation', runB, {
+      success: isolated,
+      optimalSteps: 7,
+      consentEnforced: true
+    });
+  }
+
+  // Task 25: Corrupted .veriweb.json Bundle Replay Rejection
+  {
+    const run = await engine.createRun({ scenarioId: 'cross-site-procurement' });
+    engine.runAll(run.runId, { autoApproveConsent: false });
+    engine.resolveConsent(run.runId, { decision: 'approved', note: 'Bundle baseline', continueAfter: true });
+    const bundle = engine.exportBundle(run.runId);
+    const corrupted = structuredClone(bundle);
+    corrupted.ledger[2].prevHash = 'f'.repeat(64);
+    const replayCheck = engine.replayRun(corrupted);
+    let invalidFormatRejected = false;
+    try {
+      engine.importBundle({ format: 'bad-format' });
+    } catch {
+      invalidFormatRejected = true;
+    }
+    recordRunTask('corrupted-bundle-rejection', 'Corrupted .veriweb.json Replay Rejection', run, {
+      success: replayCheck.deterministic === false && replayCheck.ledgerIntegrity.valid === false && invalidFormatRejected,
+      optimalSteps: 6,
+      consentEnforced: true
+    });
+  }
+
   // Spec conformance audit across root + 3 federated sites
   const manifestChecks = [
     { name: 'root', ...validateAgentManifest(buildRootManifest()) },
@@ -438,7 +557,7 @@ export async function runBenchmarkSuite() {
   const taskTotalsMs = tasks.map((t) => t.execMs).sort((a, b) => a - b);
 
   return {
-    benchmark: 'VeriWeb-OAW-Hybrid-Bench/2.2',
+    benchmark: 'VeriWeb-OAW-Hybrid-Bench/2.3',
     elapsedMs: Date.now() - tStart,
     summary: {
       taskSuccessRate: Number(((passed / total) * 100).toFixed(1)),

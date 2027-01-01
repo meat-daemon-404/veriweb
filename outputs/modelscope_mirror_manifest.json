@@ -4,10 +4,10 @@
   "github_repo": "https://github.com/meat-daemon-404/veriweb",
   "live_pages_url": "https://meat-daemon-404.github.io/veriweb/",
   "live_manifest_url": "https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json",
-  "generated_at": "2026-12-31T05:07:30.668856+00:00",
+  "generated_at": "2027-01-01T04:35:15.665462+00:00",
   "mirror_dir": "D:\\explore\\hackathons\\open-agentic-web\\outputs\\modelscope_mirror",
-  "file_count": 39,
-  "total_bytes": 2844729,
+  "file_count": 40,
+  "total_bytes": 2877779,
   "required_files_verified": true,
   "files": [
     {
@@ -42,8 +42,8 @@
     },
     {
       "path": "docs/pitch_slides.html",
-      "bytes": 18151,
-      "sha256": "811531b57aa2486a502be518a681c4e4853b3e1adb80e616d4b96e539f5a9cbe"
+      "bytes": 18210,
+      "sha256": "4e714ebd420a9549e87c0ef36e87fefbca7c23826abe04d42cd8d6842eca3e25"
     },
     {
       "path": "LICENSE",
@@ -52,8 +52,8 @@
     },
     {
       "path": "MODELSCOPE_SUBMISSION.md",
-      "bytes": 6612,
-      "sha256": "8f07882541de4bf98a17cbeb3fe0f2bad553e088d629f5effcfb6e6c82d0707e"
+      "bytes": 6747,
+      "sha256": "e76850c4fdda60383a9e4956f21964372193f53fb5b07af2573ce65ab24a2f85"
     },
     {
       "path": "package.json",
@@ -62,18 +62,18 @@
     },
     {
       "path": "public/app.js",
-      "bytes": 39954,
-      "sha256": "57a925dfb3b7753d7d12c6353d4d14eeb4ba1bbaf1909a3e39c68ca7064950ef"
+      "bytes": 42075,
+      "sha256": "ebc40673e21bc8553eb81c8f48dd8198d8ae5b93a3e12d112e9f7c600bb7c387"
     },
     {
       "path": "public/bench-chart.svg",
-      "bytes": 17639,
-      "sha256": "3cedb85dbd88cfb1a91fb5aa328cd544790a664e499aa80c95ae7c8b937a504c"
+      "bytes": 21430,
+      "sha256": "1102516fb5ed3aee02a4d04a082e1b70a03df5a230c7cdb986ab2873369b8d01"
     },
     {
       "path": "public/index.html",
-      "bytes": 16980,
-      "sha256": "a6cd0765baff5709b33cff765c0b01400296dfe58a9a09ac12c14fb22b66b21b"
+      "bytes": 17316,
+      "sha256": "d2ad5d00fc0754523c792b80bb041f88691dae4dd7d6e69356538b368a1c7335"
     },
     {
       "path": "public/styles.css",
@@ -82,23 +82,23 @@
     },
     {
       "path": "README.md",
-      "bytes": 9526,
-      "sha256": "f5d1a5e9d07afb8c5ab11544100008510e11410b495e6d59396b5047fbeb76a1"
+      "bytes": 9661,
+      "sha256": "6f907192cfb86db3d4ca0d2f8290ee854b8c2327cd8069963ac25bc08dbf0abd"
     },
     {
       "path": "scripts/build_pages.mjs",
-      "bytes": 24326,
-      "sha256": "cca7e8a478e31c6a932227f4c8d6962f0f92b4fc11fdd0927d934f6913126e0a"
+      "bytes": 25770,
+      "sha256": "994d3f7ff15a33c6575670a2545b333f0642b3e226f61af14b7797325c039fbe"
     },
     {
       "path": "scripts/prepare_modelscope_mirror.py",
-      "bytes": 4178,
-      "sha256": "76b1c8c90f2f4a51340e4686e0ce1439d9eeb7bde94c42a68e48c97261bac4c4"
+      "bytes": 4212,
+      "sha256": "66e4d9da2be3132f2c7d030c58fe871de5cc32db0d6b5a3bcbddaa3ea890f867"
     },
     {
       "path": "scripts/push_modelscope_mirror.ps1",
-      "bytes": 2886,
-      "sha256": "bc4a7dbf90cb4ee9c43c1f69b47589342c2fbdf903b6378a6d3fc8f5883a5781"
+      "bytes": 2887,
+      "sha256": "a0dba1118c40960b5b3a378e8320399e7bc33f50a600374ac32e13519eac1517"
     },
     {
       "path": "scripts/record_demo.py",
@@ -107,13 +107,18 @@
     },
     {
       "path": "src/bench/benchmark.js",
-      "bytes": 22989,
-      "sha256": "9b9cecd27ff91ab153855b321c0f359281620b2c89856e40e934a378caddce9f"
+      "bytes": 28568,
+      "sha256": "5c73dff51b057352d5bb7967f473a2c453102f0f8675fef347f10180da23f12c"
     },
     {
       "path": "src/bench/render_chart.js",
       "bytes": 3739,
-      "sha256": "2edcce358f49401ccc36a81c319b9145a8554738d0409f5bc89ff8f342eeac3e"
+      "sha256": "7ebb4eead84b98286995a15d5cb72f4666407b57d252ffce88576b508face311"
+    },
+    {
+      "path": "src/runtime/certificate.js",
+      "bytes": 16526,
+      "sha256": "ce6a90abdc48921dc623362b77fae9da5e2b199912226f178a538e6575eff44d"
     },
     {
       "path": "src/runtime/crypto.js",
@@ -127,8 +132,8 @@
     },
     {
       "path": "src/runtime/engine.js",
-      "bytes": 30321,
-      "sha256": "f1e9741b40bea44911728daeebbe13ea3b40de271baaa90b531a04bf05f66eb9"
+      "bytes": 30850,
+      "sha256": "b0f184d93729f83c7fc9f604c5715e5145bbe73bee6b6ad7e0221327e5fc40cc"
     },
     {
       "path": "src/runtime/ledger.js",
@@ -152,8 +157,8 @@
     },
     {
       "path": "src/server.js",
-      "bytes": 13088,
-      "sha256": "4278173283ba46641884cb43f0856e7a067400490d441350a0e3b9eac33c62ce"
+      "bytes": 13553,
+      "sha256": "a8b06a7d44a86e42c34fe7b94bfcacb415f79e53994c46210996b504b2483254"
     },
     {
       "path": "src/spec/manifest.js",
@@ -182,8 +187,8 @@
     },
     {
       "path": "test/hybrid.test.js",
-      "bytes": 7240,
-      "sha256": "b6ae024014475651e44325f637e006127ccbaa978ee9704f86e77f33ba1e24cb"
+      "bytes": 9135,
+      "sha256": "71393c55887ab987057688c7c24ef69702ac7a708420f3cc6b4dee181193bf4b"
     },
     {
       "path": "test/ledger.test.js",
