@@ -1,0 +1,25 @@
+{
+  "name": "executive-travel-procurement",
+  "version": "1.0",
+  "description": "Executive tier policy pack raising equipment cap to $500 and travel cap to $1000 while preserving full SHA-256 ledger and consent gates.",
+  "budgetPolicy": {
+    "equipmentLimit": 500,
+    "travelLimit": 1000,
+    "requireReceiptAttestation": true,
+    "approvedTier": "executive"
+  },
+  "consentGates": {
+    "browserTools": ["commit_checkout", "confirm_itinerary"],
+    "desktopTools": ["write_file", "clipboard_paste", "submit_form"]
+  },
+  "ssrf": {
+    "allowLocalhost": false,
+    "blockPrivateNetworks": true,
+    "blockMetadataIps": true
+  },
+  "indirectInjectionGuard": {
+    "enabled": true,
+    "maxContentBytes": 524288,
+    "quarantineOnDetection": true
+  }
+}

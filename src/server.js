@@ -140,6 +140,11 @@ export function createVeriWebServer(options = {}) {
         return sendJson(res, 200, { scenarios: engine.listScenarios() });
       }
 
+      if (pathname === '/api/policies' && req.method === 'GET') {
+        const policies = await engine.listPolicyPacks();
+        return sendJson(res, 200, { policies });
+      }
+
       if (pathname === '/api/planner/config') {
         if (req.method === 'GET') {
           return sendJson(res, 200, engine.getPlannerConfigPublic());
@@ -204,6 +209,7 @@ export function createVeriWebServer(options = {}) {
           scenarioId: body.scenarioId || null,
           goal: body.goal || '',
           plannerMode: body.plannerMode || 'deterministic',
+          policyPack: body.policyPack || null,
           policyOverrides: body.policyOverrides || {},
           planOverrides: body.planOverrides || {}
         });

@@ -4,10 +4,10 @@
   "github_repo": "https://github.com/meat-daemon-404/veriweb",
   "live_pages_url": "https://meat-daemon-404.github.io/veriweb/",
   "live_manifest_url": "https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json",
-  "generated_at": "2027-01-01T04:35:15.665462+00:00",
+  "generated_at": "2027-01-01T09:51:04.866404+00:00",
   "mirror_dir": "D:\\explore\\hackathons\\open-agentic-web\\outputs\\modelscope_mirror",
-  "file_count": 40,
-  "total_bytes": 2877779,
+  "file_count": 47,
+  "total_bytes": 2937676,
   "required_files_verified": true,
   "files": [
     {
@@ -42,8 +42,8 @@
     },
     {
       "path": "docs/pitch_slides.html",
-      "bytes": 18210,
-      "sha256": "4e714ebd420a9549e87c0ef36e87fefbca7c23826abe04d42cd8d6842eca3e25"
+      "bytes": 18209,
+      "sha256": "d2ec3a6b2f39430bb56bcceaa1b2e73ff3e188dcf9e3583edd5cd53b8a28f86d"
     },
     {
       "path": "LICENSE",
@@ -52,8 +52,8 @@
     },
     {
       "path": "MODELSCOPE_SUBMISSION.md",
-      "bytes": 6747,
-      "sha256": "e76850c4fdda60383a9e4956f21964372193f53fb5b07af2573ce65ab24a2f85"
+      "bytes": 6802,
+      "sha256": "5ab21498f4f5310e658f02bdc2ddfb21c9c87f3b9df1d80eeeda98efdbfffc0c"
     },
     {
       "path": "package.json",
@@ -61,19 +61,29 @@
       "sha256": "6b065a211cced116aa5a74f155926679a872490af16efb9948c8235d7122fa5d"
     },
     {
+      "path": "policies/executive-override.json",
+      "bytes": 756,
+      "sha256": "44c4f06f9ebe2feb1a852488988b8c6987d5df140af7d3e5a38a2f7a5de72be6"
+    },
+    {
+      "path": "policies/strict-enterprise.json",
+      "bytes": 755,
+      "sha256": "72226b12e13fa85192b438947980d6e318e79686e8b8e325ddc02be65fb9c50a"
+    },
+    {
       "path": "public/app.js",
-      "bytes": 42075,
-      "sha256": "ebc40673e21bc8553eb81c8f48dd8198d8ae5b93a3e12d112e9f7c600bb7c387"
+      "bytes": 42142,
+      "sha256": "237569332d949bde6aacdd476d468e562d0f17110f9e8486f338c4a209105aa2"
     },
     {
       "path": "public/bench-chart.svg",
-      "bytes": 21430,
-      "sha256": "1102516fb5ed3aee02a4d04a082e1b70a03df5a230c7cdb986ab2873369b8d01"
+      "bytes": 32771,
+      "sha256": "4a4313804dea553d10098fbb9a6569a65744d03b286f1138044380c75e41d84f"
     },
     {
       "path": "public/index.html",
-      "bytes": 17316,
-      "sha256": "d2ad5d00fc0754523c792b80bb041f88691dae4dd7d6e69356538b368a1c7335"
+      "bytes": 17426,
+      "sha256": "73420d9060ee3485170f02d5a0c01356fae81622395367835e05f97be7c0d81c"
     },
     {
       "path": "public/styles.css",
@@ -81,19 +91,24 @@
       "sha256": "24dfcd0e636e31192481bc89360b107dd321fbda27a9bcd7da1a1e327715550c"
     },
     {
+      "path": "public/verify.html",
+      "bytes": 20870,
+      "sha256": "acc13d7265a250473c938a3f03691f494faaf127513e6d4326e77eb2266155ae"
+    },
+    {
       "path": "README.md",
-      "bytes": 9661,
-      "sha256": "6f907192cfb86db3d4ca0d2f8290ee854b8c2327cd8069963ac25bc08dbf0abd"
+      "bytes": 9930,
+      "sha256": "e1c367148712d0e0ba5b2f0014d247c6a710372422e6d2ebf9e81d4b4f102efd"
     },
     {
       "path": "scripts/build_pages.mjs",
-      "bytes": 25770,
-      "sha256": "994d3f7ff15a33c6575670a2545b333f0642b3e226f61af14b7797325c039fbe"
+      "bytes": 26008,
+      "sha256": "ff197426aa1cc7947e819a58cbc20de6458307dceeed5f2db191ae104c7f04a8"
     },
     {
       "path": "scripts/prepare_modelscope_mirror.py",
-      "bytes": 4212,
-      "sha256": "66e4d9da2be3132f2c7d030c58fe871de5cc32db0d6b5a3bcbddaa3ea890f867"
+      "bytes": 4415,
+      "sha256": "4285370aa8f571f1fc025ad620dcf7e3ec1fdc500f1583a55f1350bbe06d9ad1"
     },
     {
       "path": "scripts/push_modelscope_mirror.ps1",
@@ -107,13 +122,23 @@
     },
     {
       "path": "src/bench/benchmark.js",
-      "bytes": 28568,
-      "sha256": "5c73dff51b057352d5bb7967f473a2c453102f0f8675fef347f10180da23f12c"
+      "bytes": 37294,
+      "sha256": "9fd2b794833943baccf1d1664df209bcaac3cb6014ac118875a0406c141cbca8"
     },
     {
       "path": "src/bench/render_chart.js",
-      "bytes": 3739,
-      "sha256": "7ebb4eead84b98286995a15d5cb72f4666407b57d252ffce88576b508face311"
+      "bytes": 3747,
+      "sha256": "a2a900468295cd8983f2d9c5cbec45a4e2aa79bce186af6d46ee12ce54479d18"
+    },
+    {
+      "path": "src/cli/verify.js",
+      "bytes": 1893,
+      "sha256": "1b2c098a0a3809d923417f2ed47ffdb688d4f01e4173e2acf91848fd5c1e2a96"
+    },
+    {
+      "path": "src/runtime/audit_verifier.js",
+      "bytes": 5829,
+      "sha256": "7cac44d81698f2d2bbb600314b524203d3543ecfd05515b3034ecc82fd9b4917"
     },
     {
       "path": "src/runtime/certificate.js",
@@ -132,8 +157,8 @@
     },
     {
       "path": "src/runtime/engine.js",
-      "bytes": 30850,
-      "sha256": "b0f184d93729f83c7fc9f604c5715e5145bbe73bee6b6ad7e0221327e5fc40cc"
+      "bytes": 31274,
+      "sha256": "a28b4c0013ac2e5651032ebb7074b513b74f1818f4433e892bfb5ce0525ca5eb"
     },
     {
       "path": "src/runtime/ledger.js",
@@ -151,14 +176,19 @@
       "sha256": "5ea6f21b7996077ece4d710458b24560fdc911131771505b36da14bc1e5ea752"
     },
     {
+      "path": "src/runtime/policy_loader.js",
+      "bytes": 3284,
+      "sha256": "0d9707059e0359d5a5fe376a776a62fe8c1b4c830273585ece1659db0f272e06"
+    },
+    {
       "path": "src/runtime/verifier.js",
       "bytes": 5982,
       "sha256": "2c2320d558e958c7d532e7df34b42d775658bd4e25df78cf747ccbd171a69a07"
     },
     {
       "path": "src/server.js",
-      "bytes": 13553,
-      "sha256": "a8b06a7d44a86e42c34fe7b94bfcacb415f79e53994c46210996b504b2483254"
+      "bytes": 13781,
+      "sha256": "b0cada85e637e6f89eaf7a39bbb3d1eedd1dd9525df444a5be29f6f771c32bad"
     },
     {
       "path": "src/spec/manifest.js",
@@ -188,7 +218,7 @@
     {
       "path": "test/hybrid.test.js",
       "bytes": 9135,
-      "sha256": "71393c55887ab987057688c7c24ef69702ac7a708420f3cc6b4dee181193bf4b"
+      "sha256": "112778da96a0be7337c6284fe35529e3f28c6a8b858d3abfb3ba699137b37bf7"
     },
     {
       "path": "test/ledger.test.js",
@@ -209,6 +239,11 @@
       "path": "test/spec.test.js",
       "bytes": 2946,
       "sha256": "70af9638bfc74772f84389beda2c609cc09aa194c7a165c5b1d3b6de8e2c5ac0"
+    },
+    {
+      "path": "test/v23_verifier_policies.test.js",
+      "bytes": 4842,
+      "sha256": "8f6fa8cb2c9172d5fe99484f196272c512d0283a121115661faf89248deb02b1"
     }
   ]
 }

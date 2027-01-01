@@ -1,0 +1,25 @@
+{
+  "name": "strict-enterprise",
+  "version": "1.0",
+  "description": "Strict corporate governance pack: tight spending caps, explicit consent on all financial and desktop mutations, and indirect prompt-injection guard.",
+  "budgetPolicy": {
+    "equipmentLimit": 200,
+    "travelLimit": 650,
+    "requireReceiptAttestation": true,
+    "approvedTier": "standard"
+  },
+  "consentGates": {
+    "browserTools": ["commit_checkout", "confirm_itinerary"],
+    "desktopTools": ["write_file", "clipboard_paste", "submit_form"]
+  },
+  "ssrf": {
+    "allowLocalhost": false,
+    "blockPrivateNetworks": true,
+    "blockMetadataIps": true
+  },
+  "indirectInjectionGuard": {
+    "enabled": true,
+    "maxContentBytes": 262144,
+    "quarantineOnDetection": true
+  }
+}

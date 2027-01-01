@@ -1,9 +1,10 @@
-# VeriWeb v2.2 — ModelScope AI Hackathon 2027 & Track 5.2 Submission Pack
+# VeriWeb v2.3 — ModelScope AI Hackathon 2027 & Track 5.2 Submission Pack
 
 - **赛道课题 / Track**: `5.2 高速高精度桌面与浏览器混合执行引擎（Computer / Browser Use）`
 - **参赛账号 / Account**: `sunzihang39`（已报名）
 - **GitHub Repository**: https://github.com/meat-daemon-404/veriweb
 - **Live Open Agentic Web Site**: https://meat-daemon-404.github.io/veriweb/
+- **Standalone .audit.json Verifier**: https://meat-daemon-404.github.io/veriweb/verify.html
 - **OAW Standard Manifest**: https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json
 - **Demo Video (YouTube, 53s 1280x720)**: https://youtu.be/1GfTr4l0DT0 (`demo/veriweb-demo.mp4`)
 
@@ -32,17 +33,17 @@ VeriWeb v2.2 delivers four production innovations in **zero external npm depende
 
 ![VeriWeb v2.2 Hybrid Benchmark](public/bench-chart.svg)
 
-Run `npm run bench` (25-task `VeriWeb-OAW-Hybrid-Bench/2.3` suite covering procurement, travel, budget breach + fork recovery, multi-hop fork lineage, federated discovery, large DOM canonical digests, concurrent session isolation, corrupted bundle rejection, and 8 chaos/fault-injection tasks):
+Run `npm run bench` (40-task `VeriWeb-OAW-Hybrid-Bench/2.4` suite covering procurement, travel, multi-hop fork recovery, indirect prompt-injection defense, declarative policy packs, DOM mutation chaos, concurrent isolation, and corrupted bundle rejection):
 
-| Evaluation Metric | Baseline Unverified Agent | VeriWeb v2.2 (Measured) |
+| Evaluation Metric | Baseline Unverified Agent | VeriWeb v2.3 (Measured) |
 | :--- | :--- | :--- |
-| **Task Success Rate (SR)** | ~60–75% (no retry/fork) | **100.0% (25/25 PASS)** |
+| **Task Success Rate (SR)** | ~60–75% (no retry/fork) | **100.0% (40/40 PASS)** |
 | **Action Path Efficiency** | Variable (retries/loops) | **100.0%** (Optimal = Executed) |
 | **Consent Gate Compliance** | 0% (un-gated commits) | **100.0%** (Browser + Desktop gated) |
-| **Bit-Exact Replay Determinism** | 0% (non-reproducible) | **100.0%** (All 25 traces SHA-256 exact) |
+| **Bit-Exact Replay Determinism** | 0% (non-reproducible) | **100.0%** (All 40 traces SHA-256 exact) |
 | **OAW Spec Conformance (`oaw-mvp/0.2`)** | N/A | **100 / 100** (Root + 3 federated sites) |
 | **Step Execution Latency (P50 / P95 / P99)** | ~500–2000ms | **0.05ms / 0.05ms / 1ms** (local runtime) |
-| **Automated Regression Tests (`npm test`)** | — | **21/21 PASS** |
+| **Automated Regression Tests (`npm test`)** | — | **25/25 PASS** |
 
 ---
 
@@ -77,7 +78,7 @@ cd veriweb
 # 2. Run all automated unit, security, hybrid, and E2E API tests
 npm test
 
-# 3. Run the 25-task Hybrid Browser + Desktop + Chaos benchmark suite
+# 3. Run the 40-task Hybrid Browser + Desktop + Chaos benchmark suite
 npm run bench
 
 # 4. Launch the VeriWeb runtime + Linear-styled Workbench UI (http://127.0.0.1:4173)

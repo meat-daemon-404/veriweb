@@ -34,6 +34,7 @@ function rewriteWorkbenchHtmlForSubpath(html) {
   return html
     .replaceAll(`href="/.well-known/agent-manifest.json"`, `href="./.well-known/agent-manifest.json"`)
     .replaceAll(`href="/styles.css"`, `href="./styles.css"`)
+    .replaceAll(`href="/verify.html"`, `href="./verify.html"`)
     .replaceAll(`href="/pitch_slides.html"`, `href="./pitch_slides.html"`)
     .replaceAll(`src="/app.js"`, `src="./app.js"`)
     .replaceAll(`href="/networks/veriweb.network.json"`, `href="./networks/veriweb.network.json"`)
@@ -439,6 +440,12 @@ async function main() {
   await writeText('index.html', rewriteWorkbenchHtmlForSubpath(rawIndex));
   await writeText('styles.css', rawCss);
   await writeText('app.js', rawApp);
+  try {
+    const rawVerify = await fs.readFile(path.join(ROOT, 'public/verify.html'), 'utf8');
+    await writeText('verify.html', rawVerify);
+  } catch {
+    // Optional
+  }
   try {
     const rawChart = await fs.readFile(path.join(ROOT, 'public/bench-chart.svg'), 'utf8');
     await writeText('bench-chart.svg', rawChart);

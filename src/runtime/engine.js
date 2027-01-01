@@ -10,6 +10,8 @@ import {
   HYBRID_ADAPTER_CONTRACT
 } from './desktop_adapter.js';
 import { buildAuditCertificateJson, renderAuditCertificateHtml } from './certificate.js';
+import { loadPolicyPack, listPolicyPacks } from './policy_loader.js';
+import { scanIndirectPromptInjection } from './audit_verifier.js';
 
 /**
  * Execute a read-only verifiable inspection step against an immutable captured
@@ -191,6 +193,14 @@ export class VeriWebEngine {
     return HYBRID_ADAPTER_CONTRACT;
   }
 
+  async listPolicyPacks() {
+    return listPolicyPacks();
+  }
+
+  scanExternalContent(text) {
+    return scanIndirectPromptInjection(text);
+  }
+
   getPlannerConfigPublic() {
     return {
       llmConfigured: Boolean(this.llmConfig.baseUrl && this.llmConfig.apiKey),
@@ -252,13 +262,16 @@ export class VeriWebEngine {
     goal = '',
     plannerMode = 'deterministic',
     policyOverrides = {},
+    policyPack = null,
     planOverrides = {}
   } = {}) {
     const scenario = SCENARIOS.find((s) => s.id === scenarioId) || null;
     const resolvedGoal = goal || scenario?.goal || SCENARIOS[0].goal;
     const resolvedScenarioId = scenario?.id || (goal ? 'custom-goal' : SCENARIOS[0].id);
+    const loadedPack = policyPack ? await loadPolicyPack(policyPack) : null;
     const mergedPolicy = {
       ...(scenario?.defaultPolicyOverrides || {}),
+      ...(loadedPack?.budgetPolicy || {}),
       ...policyOverrides
     };
 
