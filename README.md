@@ -27,9 +27,10 @@ Open `http://127.0.0.1:4173` in your browser.
 
 ### 2. Run Automated Tests, Evaluation Benchmark & CLI Verifier
 ```bash
-npm test    # 25 automated tests (spec, ledger, planner, engine, SSRF, desktop UIA, certificates, policies, CLI)
-npm run bench  # 40-task Hybrid Browser + Desktop + Chaos evaluation suite (SR, efficiency, consent, P50/P95/P99, determinism)
+npm test    # 27 automated tests (spec, ledger, planner, engine, SSRF, desktop UIA, certificates, batch CLI, policies)
+npm run bench  # 50-task Hybrid Browser + Desktop + Chaos evaluation suite (SR, efficiency, consent, P50/P95/P99, determinism)
 node src/cli/verify.js <path-to-file.audit.json>  # Offline SHA-256 chain & tamper field pinpoint CLI
+node src/cli/verify.js --dir <cert-dir> --json     # Batch multi-certificate verifier CLI
 ```
 
 ### 3. 1-Click 30-Second Guided Judge Demo & Live URL OAW Audit
@@ -101,7 +102,7 @@ npm run bench
 | `GET /api/runs/:id/certificate` | Self-contained zero-CDN `.audit.html` & `.audit.json` verifiable certificate |
 | `POST /api/live/audit` / `POST /api/live/probe` | Real HTTP Live-URL OAW discovery & SSRF-guarded verifiable audit run |
 | `POST /api/manifest/validate` | Validate any external OAW `agent-manifest.json` or `.network.json` |
-| `POST /api/benchmark` | Run the 6-task evaluation suite via HTTP |
+| `POST /api/benchmark` | Run the 50-task evaluation suite via HTTP |
 
 ## Project Layout
 ```
@@ -123,7 +124,7 @@ public/
 ├── styles.css              # Precision dark workbench theme
 └── app.js                  # Zero-dependency ES module dashboard controller
 test/
-└── *.test.js               # 12 automated tests (node --test)
+└── *.test.js               # 27 automated tests (node --test)
 ```
 
 ### Demo Video & ModelScope Mirror

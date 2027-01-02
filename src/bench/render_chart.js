@@ -58,7 +58,7 @@ export async function generateBenchChartSvg() {
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="${width}" height="${height}" rx="12" fill="#010102" stroke="#23252a"/>
-  <text x="28" y="34" fill="#f7f8f8" font-size="16" font-weight="600" font-family="Inter,system-ui,sans-serif">VeriWeb v2.3 Hybrid Browser + Desktop + Chaos Benchmark</text>
+  <text x="28" y="34" fill="#f7f8f8" font-size="16" font-weight="600" font-family="Inter,system-ui,sans-serif">VeriWeb v2.4 Hybrid Browser + Desktop + Policy Benchmark</text>
   <text x="892" y="34" text-anchor="end" fill="#8a8f98" font-size="11" font-family="JetBrains Mono,monospace">${esc(report.benchmark)} · OAW ${s.oawSpecConformanceScore}/100</text>
   ${kpiCards}
   ${rows}

@@ -148,3 +148,38 @@ export function verifyAuditDocument(doc) {
     stepsVerified: 0
   };
 }
+
+/**
+ * Verify a named batch of `{ file, doc }` audit records and produce an
+ * aggregate summary highlighting every failing certificate or tampered field.
+ */
+export function verifyAuditBatch(entries) {
+  const results = [];
+  for (const item of entries || []) {
+    const file = String(item?.file || 'unknown');
+    if (item?.parseError) {
+      results.push({
+        file,
+        valid: false,
+        format: 'invalid-json',
+        runId: null,
+        headHash: null,
+        stepsVerified: 0,
+        tamperedFields: ['file'],
+        issues: [String(item.parseError)]
+      });
+      continue;
+    }
+    const res = verifyAuditDocument(item?.doc);
+    results.push({ file, ...res });
+  }
+  const passed = results.filter((r) => r.valid).length;
+  const failed = results.length - passed;
+  return {
+    valid: results.length > 0 && failed === 0,
+    total: results.length,
+    passed,
+    failed,
+    results
+  };
+}

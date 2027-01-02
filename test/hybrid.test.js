@@ -79,10 +79,10 @@ test('Hybrid Browser + Desktop workflow enforces dual Consent Gates, blocks deni
   assert.equal(engine.replayRun(deniedRun.runId).deterministic, true);
 });
 
-test('40-task Hybrid Browser + Desktop & Chaos evaluation benchmark suite passes 40/40 at 100% with P50/P95/P99 latency metrics', async () => {
+test('50-task Hybrid Browser + Desktop & Chaos evaluation benchmark suite passes 50/50 at 100% with P50/P95/P99 latency metrics', async () => {
   const report = await runBenchmarkSuite();
-  assert.equal(report.tasks.length, 40);
-  assert.equal(report.summary.tasksPassed, '40/40');
+  assert.equal(report.tasks.length, 50);
+  assert.equal(report.summary.tasksPassed, '50/50');
   assert.equal(report.summary.taskSuccessRate, 100);
   assert.equal(report.summary.consentComplianceRate, 100);
   assert.equal(report.summary.replayDeterminismRate, 100);

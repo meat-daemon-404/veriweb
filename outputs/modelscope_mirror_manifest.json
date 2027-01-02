@@ -4,10 +4,10 @@
   "github_repo": "https://github.com/meat-daemon-404/veriweb",
   "live_pages_url": "https://meat-daemon-404.github.io/veriweb/",
   "live_manifest_url": "https://meat-daemon-404.github.io/veriweb/.well-known/agent-manifest.json",
-  "generated_at": "2027-01-01T09:51:04.866404+00:00",
+  "generated_at": "2027-01-02T00:16:46.652527+00:00",
   "mirror_dir": "D:\\explore\\hackathons\\open-agentic-web\\outputs\\modelscope_mirror",
   "file_count": 47,
-  "total_bytes": 2937676,
+  "total_bytes": 3001444,
   "required_files_verified": true,
   "files": [
     {
@@ -42,8 +42,8 @@
     },
     {
       "path": "docs/pitch_slides.html",
-      "bytes": 18209,
-      "sha256": "d2ec3a6b2f39430bb56bcceaa1b2e73ff3e188dcf9e3583edd5cd53b8a28f86d"
+      "bytes": 18221,
+      "sha256": "4a9b7d3edb159fe2eeaba6f6a1dc9bbbe04e080aa01b9b47adc03f929ade577d"
     },
     {
       "path": "LICENSE",
@@ -52,8 +52,8 @@
     },
     {
       "path": "MODELSCOPE_SUBMISSION.md",
-      "bytes": 6802,
-      "sha256": "5ab21498f4f5310e658f02bdc2ddfb21c9c87f3b9df1d80eeeda98efdbfffc0c"
+      "bytes": 6849,
+      "sha256": "7e3c65bfb38c91e3c85923cea3b5dc690ed3bb7370f5fc16ec2d7488f164f682"
     },
     {
       "path": "package.json",
@@ -77,8 +77,8 @@
     },
     {
       "path": "public/bench-chart.svg",
-      "bytes": 32771,
-      "sha256": "4a4313804dea553d10098fbb9a6569a65744d03b286f1138044380c75e41d84f"
+      "bytes": 40365,
+      "sha256": "9e9dc17fd89bb787e73da5ef853a99e7917d6acc88c24520068cf264406a853a"
     },
     {
       "path": "public/index.html",
@@ -92,13 +92,13 @@
     },
     {
       "path": "public/verify.html",
-      "bytes": 20870,
-      "sha256": "acc13d7265a250473c938a3f03691f494faaf127513e6d4326e77eb2266155ae"
+      "bytes": 50070,
+      "sha256": "7b6ae6376c3c4086ad7377946c5ad7c209083e569e85622d532398a113ade66d"
     },
     {
       "path": "README.md",
-      "bytes": 9930,
-      "sha256": "e1c367148712d0e0ba5b2f0014d247c6a710372422e6d2ebf9e81d4b4f102efd"
+      "bytes": 10027,
+      "sha256": "a28ec8ba55400e93163463166f6a21205e4fddedcc3502aaa958a17948478d41"
     },
     {
       "path": "scripts/build_pages.mjs",
@@ -122,23 +122,23 @@
     },
     {
       "path": "src/bench/benchmark.js",
-      "bytes": 37294,
-      "sha256": "9fd2b794833943baccf1d1664df209bcaac3cb6014ac118875a0406c141cbca8"
+      "bytes": 46904,
+      "sha256": "9dda3076daed6a5e03f263b1eedc955cbb1a45109b01d43b015ed96410a971d7"
     },
     {
       "path": "src/bench/render_chart.js",
-      "bytes": 3747,
-      "sha256": "a2a900468295cd8983f2d9c5cbec45a4e2aa79bce186af6d46ee12ce54479d18"
+      "bytes": 3748,
+      "sha256": "c76e03f183ed7b7354e0060aacdcc0e66550f8d9c8199687ca65a0779811848f"
     },
     {
       "path": "src/cli/verify.js",
-      "bytes": 1893,
-      "sha256": "1b2c098a0a3809d923417f2ed47ffdb688d4f01e4173e2acf91848fd5c1e2a96"
+      "bytes": 5750,
+      "sha256": "805f6347f116245ea25a3be91e837a06ab7b12ddc197ca0b5ffbe39a0d570198"
     },
     {
       "path": "src/runtime/audit_verifier.js",
-      "bytes": 5829,
-      "sha256": "7cac44d81698f2d2bbb600314b524203d3543ecfd05515b3034ecc82fd9b4917"
+      "bytes": 6753,
+      "sha256": "34cf1267955bf355fbe0d4cf9b377de0f7132cfd5e9ae9afbc831272b717de1f"
     },
     {
       "path": "src/runtime/certificate.js",
@@ -177,8 +177,8 @@
     },
     {
       "path": "src/runtime/policy_loader.js",
-      "bytes": 3284,
-      "sha256": "0d9707059e0359d5a5fe376a776a62fe8c1b4c830273585ece1659db0f272e06"
+      "bytes": 11205,
+      "sha256": "f9f1cbc5d59f8b6c803a79905104514e005589880bed2b7e55b088ecd6ef930f"
     },
     {
       "path": "src/runtime/verifier.js",
@@ -218,7 +218,7 @@
     {
       "path": "test/hybrid.test.js",
       "bytes": 9135,
-      "sha256": "112778da96a0be7337c6284fe35529e3f28c6a8b858d3abfb3ba699137b37bf7"
+      "sha256": "31e8c7e35ab16054b530ac18e343573d863762318b005f500ae89ff8f5ad80a3"
     },
     {
       "path": "test/ledger.test.js",
@@ -242,8 +242,8 @@
     },
     {
       "path": "test/v23_verifier_policies.test.js",
-      "bytes": 4842,
-      "sha256": "8f6fa8cb2c9172d5fe99484f196272c512d0283a121115661faf89248deb02b1"
+      "bytes": 9347,
+      "sha256": "c0491848658b4d7d7362399aabcd4a84abdf09192410744f2b541f1ffe39cb83"
     }
   ]
 }
